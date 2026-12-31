@@ -10,7 +10,7 @@
 
 | 版本 | 下载到 | 检查内容 |
 |---|---|---|
-| [FITQ 1.35bpw](https://huggingface.co/IHaBiS/MAGI-2-FITQ/tree/fa76a47b76787df08007a27dd46b4c486b8e0b63/1.35bpw) | `magi2/MAGI-2-FITQ/1.35bpw/` | 99.17 GB，实验版 |
+| [FITQ 1.35bpw](https://huggingface.co/IHaBiS/MAGI-2-FITQ/tree/fa76a47b76787df08007a27dd46b4c486b8e0b63/1.35bpw) | `magi2/MAGI-2-FITQ/1.35bpw/` | 99.17 GB，5 秒实测 |
 | [FITQ 2.25bpw](https://huggingface.co/IHaBiS/MAGI-2-FITQ/tree/0bf74d9f202de1e85c09ca74433ab25eeb98cfc3/2.25bpw) | `magi2/MAGI-2-FITQ/2.25bpw/` | 152.26 GB |
 | [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot/tree/8896fed3ef8ee20b12bc317a4283e4247e6931da) | `magi2/MAGI-2-INT4-ConvRot/` | 244.85 GB，索引与 41 个分片 |
 

@@ -18,9 +18,23 @@
 
 ![ComfyUI 完整画布，包含权重加载、音视频联合采样、解码和输出预览](docs/media/tea-canvas.png)
 
-[下载 18 张可导入的工作流 PNG](docs/workflow-images.md) · [1.35 低显存](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [双 LoRA](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [原生 KSampler 双图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
+[下载 28 张可导入的工作流 PNG](docs/workflow-images.md) · [1.35 低显存](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [双 LoRA](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [原生 KSampler 双图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
 
 保存 PNG 原图后拖入 ComfyUI。图内含参数和连线，模型按[目录图](docs/model-layout.md)单独放置。
+
+## v1.1.0 · FITQ 1.35 与可选加速
+
+在本机 480p、5 秒、8 步文戏中，1.35 的 INT8 采样用时从 **665.3 秒降到 592.1 秒**，省时 **11.0%**。只换到 99.17 GB 的小模型，分片读取量减少 **41.5%**，采样时间减少 **3.2%**。
+
+| FITQ · 5 s | 采样前 / Before (s) | 8 步 / Steps (s) | 全程 / Total (s) | VRAM (GiB) | 读取 / Reads (GB) |
+|---|---:|---:|---:|---:|---:|
+| [2.25 · BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) | 24.1 | 687.3 | 725.3 | 6.465 | 991.8 |
+| [1.35 · BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-bf16.mp4) | 57.6 | 665.3 | 737.0 | 5.858 | 580.1 |
+| [1.35 · INT8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-int8.mp4) | 27.7 | 592.1 | 634.4 | 6.015 | 580.3 |
+
+848×480，20 fps，Sage Fine，种子 42，4 GiB 主机缓存，RTX 5090 Laptop 24 GB，单次实测。1.35 原生组文本编码启动较慢，比较采样请看 8 步一栏。PyTorch 分配器限额 10.5 GiB。点击表内模型名试听原片。
+
+[82 · INT8 工作流](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) · [84 · 首尾保留原生精度](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/84.png) · [INT8、FP8、专家融合和 QK + RoPE 实测](docs/fitq-precision.md)
 
 ## 同机实测
 
@@ -46,11 +60,11 @@ git clone https://github.com/T8mars/Comfyui-Magi2-Lightning-T8.git custom_nodes/
 python -m pip install -r custom_nodes/Comfyui-Magi2-Lightning-T8/requirements.txt
 ```
 
-在节点目录执行以下两行。首行只取共享组件，约 22.74 GB。第二行下载 [FITQ 分片](https://huggingface.co/IHaBiS/MAGI-2-FITQ)，2.25bpw 约 152.26 GB，改用 `--bpw 1.35` 约 99.17 GB。两档任选其一，均可断点续传。
+进入节点目录。第一行下载共享组件，约 22.74 GB。第二行下载 [FITQ 1.35 分片](https://huggingface.co/IHaBiS/MAGI-2-FITQ/tree/main/1.35bpw)，约 99.17 GB。需要 2.25 时把第二行改为 `--bpw 2.25`，约 152.26 GB。两档任选其一，均可断点续传。
 
 ```shell
 python tools/download_int4.py --components-only --models-dir ../../models/magi2
-python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
+python tools/download_fitq.py --bpw 1.35 --models-dir ../../models/magi2
 ```
 
 分片位于 `ComfyUI/models/magi2/MAGI-2-FITQ/` 下的 `2.25bpw` 或 `1.35bpw`。本节点按层读取，单体文件无法直接替代分片。已有 [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) 可使用 68 / 69 号工作流。
@@ -84,7 +98,7 @@ python tools/build_win_io.py
 重启 ComfyUI，将画布 JSON 拖入窗口，选好权重后运行。调用接口用相邻的 `api/` 目录。
 
 - **FITQ 2.25** · [64 低显存 5 秒](example_workflows/64_T8_FITQ_低显存_480P_5秒.json) / [65 低显存 10 秒](example_workflows/65_T8_FITQ_低显存_480P_10秒.json)。默认使用 8 GiB 主机权重缓存和实验性 20 fps。
-- **FITQ 1.35** · [71 小模型 5 秒](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) · [分片指南](docs/fitq-135.md)。实验支持，4 GiB 主机权重缓存。体积减少约 35%，显存节省随场景变化。
+- **FITQ 1.35** · [71 小模型 5 秒](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) · [分片指南](docs/fitq-135.md)。5 秒文戏已实测，4 GiB 主机权重缓存。体积减少约 35%，显存节省随场景变化。
 - **参考与 LoRA** · [双图](example_workflows/45_T8_FITQ_双图8步.json) · [图、视频、声音](example_workflows/04_T8_图视频音混参.json) · [原生 KSampler + LoRA](example_workflows/43_T8_原生KSampler_双图与LoRA.json) · [全部工作流](example_workflows/)
 
 追求细节先用 `sage_fine`。想再快些可试 `sage_sol_fast`，它保留首尾的 Sage 计算，中间步骤采用稀疏注意力，可能改变运动细节。缓存上限只约束权重缓存。

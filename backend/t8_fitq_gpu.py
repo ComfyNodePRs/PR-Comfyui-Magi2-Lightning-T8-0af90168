@@ -13,7 +13,7 @@ if triton is not None:
     def _unpack(X, Scale, W, UNIT, GROUPS, K:tl.constexpr, STEP:tl.constexpr,
                 BITS:tl.constexpr, FINE:tl.constexpr, MUL:tl.constexpr,
                 DELTA:tl.constexpr, CENTER:tl.constexpr, FOUR:tl.constexpr,
-                BLOCK:tl.constexpr):
+                BLOCK:tl.constexpr, RAW:tl.constexpr=0):
         # Four adjacent values share one 32-bit ring state.
         q=tl.program_id(0)*BLOCK+tl.arange(0,BLOCK)
         valid=q<GROUPS
@@ -63,14 +63,17 @@ if triton is not None:
         col=(tile%(K//16))*16+4*(index%4)
         offs=tl.arange(0,4)
         levels=((raw[:,None]>>(8*offs[None,:]))&255).to(tl.float32)
-        scales=tl.load(Scale+row,valid,0.)
-        result=((levels-CENTER)*UNIT)*scales[:,None]
+        if RAW:
+            result=(levels-CENTER)*RAW
+        else:
+            scales=tl.load(Scale+row,valid,0.)
+            result=((levels-CENTER)*UNIT)*scales[:,None]
         tl.store(W+(row*K+col)[:,None]+offs[None,:],result,valid[:,None])
 
 
     @triton.jit
     def _unpack_octets(X,Scale,W,UNIT,GROUPS,K:tl.constexpr,STEP:tl.constexpr,
-                       CENTER:tl.constexpr,BLOCK:tl.constexpr):
+                       CENTER:tl.constexpr,BLOCK:tl.constexpr,RAW:tl.constexpr=0):
         # 32 cursors per 16x16 tile. Read only the current expert batch.
         i=tl.program_id(0)*BLOCK+tl.arange(0,BLOCK)
         valid=i<GROUPS
@@ -97,11 +100,14 @@ if triton is not None:
             y=(b&0x0f0f0f0f)+((b>>4)&0x0f0f0f0f)
         row=tile//(K//16)*16+t//2
         col=tile%(K//16)*16+(t%2)*8
-        scale=tl.load(Scale+row,valid,0.)
         lane=tl.arange(0,8)
         packed=tl.where(lane[None,:]<4,x[:,None],y[:,None])
         decoded=((packed>>(8*(lane[None,:]&3)))&255).to(tl.float32)
-        z=((decoded-CENTER)*UNIT)*scale[:,None]
+        if RAW:
+            z=(decoded-CENTER)*RAW
+        else:
+            scale=tl.load(Scale+row,valid,0.)
+            z=((decoded-CENTER)*UNIT)*scale[:,None]
         tl.store(W+(row*K+col)[:,None]+lane[None,:],z,valid[:,None])
 
 
@@ -120,7 +126,7 @@ if triton is not None:
         tl.store(Y+pos,x*(R**-0.5))
 
 
-def expand(x,scales,shape,spec,unit,dtype,four):
+def expand(x,scales,shape,spec,unit,dtype,four,*,raw=0):
     if triton is None:
         raise RuntimeError("FITQ CUDA needs Triton")
     out=torch.empty(shape,device=x.device,dtype=dtype)
@@ -130,11 +136,11 @@ def expand(x,scales,shape,spec,unit,dtype,four):
     with torch.cuda.device(x.device):
         if spec.values==8:
             _unpack_octets[grid](x,scales,out,unit,groups,shape[-1],
-                    spec.stride,spec.center,block,num_warps=4)
+                    spec.stride,spec.center,block,raw,num_warps=4)
         else:
             _unpack[grid](x,scales,out,unit,groups,shape[-1],
                     spec.stride,spec.state_bits,spec.detail,spec.coarse_scale,
-                    spec.detail_scale,spec.center,four,block,num_warps=4)
+                    spec.detail_scale,spec.center,four,block,raw,num_warps=4)
     return out
 
 

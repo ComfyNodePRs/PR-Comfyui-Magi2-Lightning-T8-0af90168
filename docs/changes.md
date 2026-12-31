@@ -1,5 +1,11 @@
 # 来源与改动
 
+## MAGI-2 Lightning · T8 v1.1.0
+
+新增可选 FITQ 计算精度节点，支持 INT8 / FP8 投影、专家选行与激活量化融合、首尾原生投影和 QK 融合开关。保留现有工作流默认值。加入 82–91 号画布、接口图、可导入 PNG 与 [1.35 实测](fitq-precision.md)。
+
+Adds independent INT8 / FP8 projection controls, fused expert gather and activation quantization, optional BF16 endpoints and a QK fusion switch. Existing workflow defaults are unchanged. Includes templates 82–91, API graphs, importable PNGs and [1.35 results](fitq-precision.md).
+
 ## MAGI-2 Lightning · T8 v1.0.0
 
 T8 在 [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/d175746d8b1dec6df2771ec699d4556c76f9d61e) 的基础上独立修改。此版本增加 FITQ 1.35bpw 分片识别、解码内核、按层读取、Windows 主干读取窗口、分片校验和 11 条示例。保留 FITQ 2.25bpw 和 INT4 ConvRot 路径。示例视频来自本地文本生成，许可限制同样适用于输出。

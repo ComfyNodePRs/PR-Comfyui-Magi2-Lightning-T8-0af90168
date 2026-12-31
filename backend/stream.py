@@ -10,6 +10,7 @@ import torch.nn.functional as F
 from safetensors import safe_open
 
 from . import magi2 as m
+from . import t8_fitq_accel as fitq_accel
 from . import t8_ahead, t8_routing, t8_gather, t8_unmap
 from .t8_sequence import ClipGroup
 from . import t8_projections, t8_branch_sum, t8_mhc, t8_qkv
@@ -92,7 +93,7 @@ class Projector(torch.nn.Module):
 
     def forward(self, x, step, *, rotated=False, clips=None):
         # Split/merge projections have one weight across all modalities.
-        weight = self.weight_for(0, x.device)
+        weight = fitq_accel.weight(self.matrix,self.weight_for(0,x.device))
         out = x.new_empty(len(x), self.out_features)
         need_rotate = self.matrix.rotated and not rotated
         fitq = getattr(self.matrix,"fmt",None) == "fitq2"
@@ -100,7 +101,7 @@ class Projector(torch.nn.Module):
         if clips is not None:
             for src, dst in t8_projections.blocks(x,out,step if need_rotate or fitq else len(x),clips):
                 u = rotate(src) if need_rotate else src
-                torch.mm(_base_input(self.matrix,u),weight.T,out=dst)
+                fitq_accel.linear(_base_input(self.matrix,u),weight,out=dst)
                 if delta is not None:
                     for a,b in zip(u.split(step),dst.split(step)):
                         delta(a,b)
@@ -114,7 +115,7 @@ class Projector(torch.nn.Module):
             return out
         for src, dst in zip(x.split(step), out.split(step)):
             u = rotate(src) if need_rotate else src
-            torch.mm(_base_input(self.matrix,u), weight.T, out=dst)
+            fitq_accel.linear(_base_input(self.matrix,u),weight,out=dst)
             if delta is not None:
                 delta(u, dst)
             del u
@@ -179,8 +180,8 @@ def _ffn(x, gate_up, down, sizes, options, add_to=None, *, rotated=False, clips=
         if not len(rows):
             continue
         n, d = gate_up.out_features, down.out_features
-        left = g.materialize(i*n, (i+1)*n, x.device)
-        right = p.materialize(i*d, (i+1)*d, x.device)
+        left = fitq_accel.weight(g,g.materialize(i*n,(i+1)*n,x.device))
+        right = fitq_accel.weight(p,p.materialize(i*d,(i+1)*d,x.device))
         if clips is not None:
             if add_to is not None or len(sizes) != 1:
                 raise ValueError("Clip reordering is only for the shared feed-forward projection")
@@ -191,7 +192,7 @@ def _ffn(x, gate_up, down, sizes, options, add_to=None, *, rotated=False, clips=
             pairs = zip(rows.split(options.token_chunk),dst.split(options.token_chunk))
         for a, b in pairs:
             u = rotate(a) if need_rotate else a
-            pair = F.linear(_base_input(g,u), left)
+            pair = fitq_accel.linear(_base_input(g,u),left)
             if gate_delta is not None:
                 gate_delta(u, pair, i)
             del u
@@ -204,7 +205,7 @@ def _ffn(x, gate_up, down, sizes, options, add_to=None, *, rotated=False, clips=
                 projected = rotate(h) if p.rotated else h
                 del h
             base = _base_input(p,projected)
-            y = torch.mm(base, right.T, out=b) if add_to is None else torch.mm(base, right.T)
+            y = fitq_accel.linear(base,right,out=b if add_to is None else None)
             del base
             if down_delta is not None:
                 down_delta(projected, y, i)
@@ -313,6 +314,7 @@ def _run_expert_batch(head, tokens, weights, begin, end, lengths, gs, ds, gate, 
         from . import t8_fitq_mm, t8_fitq_gate
         from .t8_fitq_codec import rotate as signed_rotate
         fuse_signed = t8_fitq_gate.enabled(head.device, options)
+        expert_mode = fitq_accel.expert_mode(head,options,gate,down)
     fuse_rot = _fuse_rotation(down, options)
     for lo, hi, offset, count, sizes in _expert_chunks(lengths, limit):
         gs_sub = _slice_bank(gate.fmt, gs, lo, hi)
@@ -320,7 +322,8 @@ def _run_expert_batch(head, tokens, weights, begin, end, lengths, gs, ds, gate, 
         # One oversized expert can span several token tiles. Unpack it
         # only once. Normal groups can release gate weights before down.
         dot = t8_fitq_mm.choose(head.device,options,count,hi-lo) if fitq else 0
-        wg = (None if dot else gate.decode(gs_sub) if fitq else
+        fast_mode = expert_mode if fitq and not dot and count <= limit else None
+        wg = (None if dot or fast_mode else gate.decode(gs_sub) if fitq else
               None if (fuse_gate or w4_gate) else unpack(gate.fmt, gs_sub))
         wd = None
         for sub in range(0, count, limit):
@@ -328,42 +331,50 @@ def _run_expert_batch(head, tokens, weights, begin, end, lengths, gs, ds, gate, 
             stop = min(start + limit, offset + count)
             take = idx[start:stop]
             groups = prepare_groups(sizes if sizes is not None else (stop - start,))
-            inp = head.index_select(0, take)
-            if dot:
-                pair = t8_fitq_mm.project(inp,gs_sub,groups,gate,dot)
-            elif w4_gate:
-                pair = grouped_mm_int4(inp, *gs_sub, groups, scale_after_dot=mode == "approx",
-                                       int8_inputs=mode == "w4a8", dual8=mode == "dual8", aligned=mode == "aligned")
-            elif fuse_gate:
-                pair = grouped_mm_int8(inp, gs_sub[0], gs_sub[1], groups, fast=True)
-            else:
-                pair = grouped_mm(inp, wg, groups, fast=options.fast_grouped_mm)
-            del inp
-            if stop == offset + count:
-                del wg
-            if fuse_rot:
-                args = swiglu7_rotate(pair, fast=True)
-            elif fitq:
-                sign = ds_sub[2][0]
-                args = t8_fitq_gate.apply(pair,sign,down.block) if fuse_signed else None
-                if args is None:
-                    args = signed_rotate(swiglu7(pair, fast=options.fast_grouped_mm),sign,down.block)
-            else:
-                hidden = swiglu7(pair, fast=options.fast_grouped_mm)
-                args = rotate(hidden) if down.rotated else hidden
-                del hidden
-            del pair
-            if dot:
-                y = t8_fitq_mm.project(args,ds_sub,groups,down,dot)
-            elif w4_down:
-                y = grouped_mm_int4(args, *ds_sub, groups, scale_after_dot=mode == "approx",
-                                    int8_inputs=mode == "w4a8", dual8=mode == "dual8", aligned=mode == "aligned")
-            elif fuse_down:
-                y = grouped_mm_int8(args, ds_sub[0], ds_sub[1], groups, fast=True)
-            else:
-                if wd is None:
-                    wd = down.decode(ds_sub) if down.fmt == "fitq2" else unpack(down.fmt, ds_sub)
-                y = grouped_mm(args, wd, groups, fast=options.fast_grouped_mm)
+            y = (fitq_accel.accelerated_pair(head,take,gate,down,gs_sub,ds_sub,groups)
+                 if fast_mode == "int8" and fuse_signed else None)
+            if y is None:
+                inp = head.index_select(0, take)
+                if fast_mode:
+                    pair = fitq_accel.run(inp,gate,gs_sub,groups,fast_mode)
+                elif dot:
+                    pair = t8_fitq_mm.project(inp,gs_sub,groups,gate,dot)
+                elif w4_gate:
+                    pair = grouped_mm_int4(inp, *gs_sub, groups, scale_after_dot=mode == "approx",
+                                           int8_inputs=mode == "w4a8", dual8=mode == "dual8", aligned=mode == "aligned")
+                elif fuse_gate:
+                    pair = grouped_mm_int8(inp, gs_sub[0], gs_sub[1], groups, fast=True)
+                else:
+                    pair = grouped_mm(inp, wg, groups, fast=options.fast_grouped_mm)
+                del inp
+                if stop == offset + count:
+                    del wg
+                if fuse_rot:
+                    args = swiglu7_rotate(pair, fast=True)
+                elif fitq:
+                    sign = ds_sub[2][0]
+                    args = t8_fitq_gate.apply(pair,sign,down.block) if fuse_signed else None
+                    if args is None:
+                        args = signed_rotate(swiglu7(pair, fast=options.fast_grouped_mm),sign,down.block)
+                else:
+                    hidden = swiglu7(pair, fast=options.fast_grouped_mm)
+                    args = rotate(hidden) if down.rotated else hidden
+                    del hidden
+                del pair
+                if fast_mode:
+                    y = fitq_accel.run(args,down,ds_sub,groups,fast_mode)
+                elif dot:
+                    y = t8_fitq_mm.project(args,ds_sub,groups,down,dot)
+                elif w4_down:
+                    y = grouped_mm_int4(args, *ds_sub, groups, scale_after_dot=mode == "approx",
+                                        int8_inputs=mode == "w4a8", dual8=mode == "dual8", aligned=mode == "aligned")
+                elif fuse_down:
+                    y = grouped_mm_int8(args, ds_sub[0], ds_sub[1], groups, fast=True)
+                else:
+                    if wd is None:
+                        wd = down.decode(ds_sub) if down.fmt == "fitq2" else unpack(down.fmt, ds_sub)
+                    y = grouped_mm(args, wd, groups, fast=options.fast_grouped_mm)
+                del args
             scale = weights[begin + start:begin + stop]
             if isinstance(acc,(t8_projections.CompactSum,t8_branch_sum.StreamingSum)):
                 acc.write(begin+start,y)
@@ -371,7 +382,7 @@ def _run_expert_batch(head, tokens, weights, begin, end, lengths, gs, ds, gate, 
                 acc.write(begin+start,y.float().mul_(scale[:,None]))
             else:
                 acc.index_add_(0, take, y.float().mul_(scale[:, None]))
-            del args, y
+            del y
         del wd
 
 
@@ -698,11 +709,13 @@ def _attention(a, x, rope, ctx, options):
     # every token's unnormalized QKV is expensive at 720p.
     qkv_delta = a.linear_qkv.lora(x)
     fuse_qkv = t8_qkv.supported(x, H, G, D)
+    merge_qk = fuse_qkv and not (getattr(options,"fitq_qk_rope","auto")=="torch"
+                                and getattr(a.linear_qkv.matrix,"fmt",None)=="fitq2")
     active = -1
     for sl, kind, sizes in chunks(ctx.sizes, options.token_chunk):
         idx = kind if a.linear_qkv.num_modality > 1 else 0
         if idx != active:
-            w = a.linear_qkv.weight_for(idx, x.device)
+            w = fitq_accel.weight(a.linear_qkv.matrix,a.linear_qkv.weight_for(idx,x.device))
             active = idx
         pw = pre_w[kind if a.pre_norm.num_modality > 1 else 0]
         rows = fast_rms_norm(x[sl], pw, a.pre_norm.eps, a.pre_norm.out_dtype or x.dtype)
@@ -710,11 +723,11 @@ def _attention(a, x, rope, ctx, options):
             rows = a.pre_norm(x[sl], sizes)
         gates[sl].copy_(a.linear_g(rows.float(), sizes).sigmoid_())
         u = rotate(rows) if a.linear_qkv.matrix.rotated else rows
-        raw = F.linear(_base_input(a.linear_qkv.matrix,u), w)
+        raw = fitq_accel.linear(_base_input(a.linear_qkv.matrix,u),w)
         if qkv_delta is not None:
             qkv_delta(u, raw, idx)
         del u
-        if fuse_qkv and t8_qkv.try_merge(raw, a, kind, sizes, rope, ctx.perm, q, k, v, sl.start, is_identity):
+        if merge_qk and t8_qkv.try_merge(raw, a, kind, sizes, rope, ctx.perm, q, k, v, sl.start, is_identity):
             continue
         qr, kr, vr = raw.split([a.q_size, a.kv_size, a.kv_size], dim=-1)
         pos = sl if is_identity else ctx.perm[sl]
@@ -763,7 +776,7 @@ def _attention(a, x, rope, ctx, options):
     for sl, kind, _ in chunks(ctx.sizes, options.token_chunk):
         idx = kind if a.linear_proj.num_modality > 1 else 0
         if idx != active:
-            w = a.linear_proj.weight_for(idx, x.device)
+            w = fitq_accel.weight(a.linear_proj.matrix,a.linear_proj.weight_for(idx,x.device))
             active = idx
         part = t8_qkv.try_gate(attended, gates, ctx.perm, sl, is_identity) if fuse_qkv else None
         if part is None:
@@ -771,7 +784,7 @@ def _attention(a, x, rope, ctx, options):
             part = src_att.float().mul_(gates[sl, :, None]).flatten(1).bfloat16()
             del src_att
         u = rotate(part) if a.linear_proj.matrix.rotated else part
-        torch.mm(_base_input(a.linear_proj.matrix,u), w.T, out=x[sl])
+        fitq_accel.linear(_base_input(a.linear_proj.matrix,u),w,out=x[sl])
         if proj_delta is not None:
             proj_delta(u, x[sl], idx)
         del u
@@ -852,7 +865,7 @@ def run_layer(path, i, hidden, rope, ctx, cfg, options=Swap(), interrupt=lambda:
 
 
 def _execute_layer(layer,i,hidden,rope,ctx,options,interrupt,staging,on_consumed=None):
-    with ExitStack() as stack:
+    with ExitStack() as stack, fitq_accel.scope(options):
         policy = t8_routing.active()
         if policy is None:
             mixed = hasattr(getattr(layer.mlp,"moe_mlp",None),"_t8_native_experts")

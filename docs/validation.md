@@ -2,6 +2,8 @@
 
 # MAGI-2 Lightning · T8 | 同机实测 / Benchmarks
 
+[v1.1.0 · FITQ 1.35 与计算精度 / Benchmarks and clips](fitq-precision.md) · [JSON](fitq-110.json)
+
 ## FITQ 2.25bpw · T8 与 WF / T8 vs WF
 
 同一台 Windows 笔记本，同一块 NVMe。下表为单次实测，计时单位为秒。点击引擎名查看有声 MP4。

@@ -329,6 +329,33 @@ class MAGI2BlockSwap:
         return (replace(options, int4_kernel=int4_kernel, attention=attention, io_profile=io_profile),)
 
 
+class MAGI2FITQPrecision:
+    CATEGORY = "MAGI-2/loading"
+    RETURN_TYPES = ("MAGI2_SWAP",)
+    RETURN_NAMES = ("swap",)
+    FUNCTION = "settings"
+    DESCRIPTION = ("插在显存与预取或专家策略之后，连接模型加载器。BF16 为原精度计算。"
+                   "INT8 和 FP8 为实验性计算，可能改变动作、细节和声音。仅限已验证的 CUDA 环境，"
+                   "其他环境保留 BF16。磁盘上的 FITQ 权重、LoRA 分支和采样步数均不变。")
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "swap": ("MAGI2_SWAP",),
+            "dense": (["bf16","int8","fp8"], {"default":"bf16",
+                "tooltip":"稠密层。INT8 或 FP8 使用逐行缩放。小批次和不满足对齐条件的行仍走 BF16。"}),
+            "experts": (["bf16","int8","fp8"], {"default":"bf16",
+                "tooltip":"专家层。INT8 支持 FITQ 1.35 和 2.25。FP8 仅适用于 1.35。需要启用 fast_grouped_mm。小分组保留原有分块融合。"}),
+            "qk_rope": (["auto","torch"], {"default":"auto",
+                "tooltip":"auto 自动检查 QK 归一化和 RoPE 融合。torch 仅关闭此融合，用于同种子对照。"}),
+            "window": (["all","middle"], {"default":"all",
+                "tooltip":"all 每步尝试加速。middle 首尾两步使用原生投影，仅中间步尝试加速。独立分镜等无法判断步数的场景保留原生计算。"})}}
+
+    def settings(self, swap, dense="bf16", experts="bf16", qk_rope="auto", window="all"):
+        return (replace(swap,fitq_dense=dense,fitq_experts=experts,fitq_qk_rope=qk_rope,
+                        fitq_precision_window=window),)
+
+
 class MAGI2ExpertPolicy:
     CATEGORY = "MAGI-2/loading"
     RETURN_TYPES = ("MAGI2_SWAP",)
@@ -1501,6 +1528,7 @@ _REGISTRY = [
     (MAGI2Status, "下载进度与文件检查"),
     (MAGI2BlockSwap, "显存与预取"),
     (MAGI2ExpertPolicy, "专家路由与读取策略"),
+    (MAGI2FITQPrecision, "FITQ 计算精度 · 实验"),
     (MAGI2FitqExperts, "仅替换路由专家 · FITQ 实验"),
     (MAGI2ModelLoader, "加载模型"),
     (MAGI2ComfyLoader, "加载模型 → MODEL"),

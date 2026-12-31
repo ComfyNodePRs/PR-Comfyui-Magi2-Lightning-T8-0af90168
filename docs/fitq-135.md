@@ -22,6 +22,10 @@ python tools/download_fitq.py --bpw 1.35 --models-dir ../../models/magi2 --verif
 
 [模型作者](https://huggingface.co/IHaBiS/MAGI-2-FITQ) 说明单体与分片使用相同的量化权重。T8 的当前入口识别分片目录，便于断点续传、单独修复和按层从 NVMe 读取。无需下载第二份单体文件，重命名单体文件为 `core.safetensors` 也无法代替分片。
 
+## 可选计算精度
+
+v1.1.0 可在原图上加入 [FITQ 计算精度节点](fitq-precision.md)。对照 71 和 82 可观察 INT8 对同一片段的影响。保持默认值时使用原生投影。新图与旧图共用相同的模型分片。
+
 ## 选择工作流
 
 | 编号 | 用途 | 采样配置 |

@@ -29,6 +29,21 @@ def _execution(stats):
             messages.append(f"已加载 FITQ {stats.get('fitq_bpw', '2.25')} bpw，专家权重按需解码。量化模型可能改变画面和声音。")
         messages.append(f"FITQ 融合投影 {stats.get('fitq_fused_calls',0)} 次，"
                         f"独立解码 {stats.get('fitq_decode_calls',0)} 次，回退 {stats.get('fitq_fallbacks',0)} 次。")
+        for kind,label in (("dense","稠密层"),("experts","专家层")):
+            requested=stats.get("fitq_"+kind+"_requested","bf16")
+            if requested in ("int8","fp8"):
+                op="expert" if kind=="experts" else kind
+                count=stats.get("fitq_"+op+"_"+requested+"_calls",0)
+                if count:
+                    messages.append(f"FITQ {label} {requested.upper()} 已执行 {count} 次。其余投影沿用原生计算。")
+                elif kind=="experts" and requested=="fp8" and stats.get("fitq_bpw")=="2.25":
+                    messages.append("FITQ 2.25 的专家编码超出 FP8 精确表示范围，保留原生计算。")
+                else:
+                    messages.append(f"FITQ {label} {requested.upper()} 未执行，请检查显卡、运行环境和分组设置。")
+        if stats.get("fitq_pair_int8_calls",0):
+            messages.append(f"专家选行与激活量化融合 {stats['fitq_pair_int8_calls']} 次。")
+        if stats.get("fitq_fast_fallbacks") or stats.get("fitq_pair_fallbacks"):
+            messages.append("部分 FITQ 加速核未通过检查，已回退。")
     requested = stats.get("attention_requested")
     if requested:
         hits = []

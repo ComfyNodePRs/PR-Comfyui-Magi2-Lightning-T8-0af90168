@@ -435,6 +435,10 @@ def sample(root, swap, text, width, height, seconds, fps, steps, seed, device,
             if getattr(model,"fitq",False) or banks:
                 from .t8_checkpoint import fitq_encoding
                 fitq_bpw, expert_codes = fitq_encoding(Path(banks[0]).parent if banks else root)
+                metrics.update(fitq_dense_requested=getattr(swap,"fitq_dense","bf16"),
+                               fitq_experts_requested=getattr(swap,"fitq_experts","bf16"),
+                               fitq_qk_rope_requested=getattr(swap,"fitq_qk_rope","auto"),
+                               fitq_precision_window=getattr(swap,"fitq_precision_window","all"))
                 metrics.update(weight_format="convrot-int4+fitq-experts" if banks else "magi2-fitq2-v1",
                                fitq_bpw=fitq_bpw,expert_format=expert_codes,expert_bank_count=len(banks) or 36,
                                fitq_row_bytes=getattr(model.cache,"fitq_row_bytes",0))

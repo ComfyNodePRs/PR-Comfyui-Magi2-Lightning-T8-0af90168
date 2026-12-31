@@ -245,12 +245,22 @@ class Swap:
     int4_layers: tuple = ()
     int4_opening: int = 0
     int4_priority: str = "off"
+    fitq_dense: str = "bf16"
+    fitq_experts: str = "bf16"
+    fitq_qk_rope: str = "auto"
+    fitq_precision_window: str = "all"
 
     def __post_init__(self):
         from .t8_attention import MODES
         from .t8_routing import BUDGETS
         from .t8_guided_routing import PLANS
         from .t8_hybrid import check_precision,priority
+        if any(p not in ("bf16","int8","fp8") for p in (self.fitq_dense,self.fitq_experts)):
+            raise ValueError("FITQ projections require bf16, int8 or fp8")
+        if self.fitq_precision_window not in ("all","middle"):
+            raise ValueError("FITQ precision window must be all or middle")
+        if self.fitq_qk_rope not in ("auto","torch"):
+            raise ValueError("FITQ QK/RoPE must be auto or torch")
         check_precision(self.int4_layers,self.int4_opening)
         if (priority(self.int4_priority) or self.int4_layers or self.int4_opening) and not self.expert_banks:
             raise ValueError("分层精度只适用于 INT4 主干和 FITQ 专家的混合加载。")

@@ -978,7 +978,7 @@ class MemoryAndNodeInterfaceTests(unittest.TestCase):
         }
         expected_nodes = {"T8" + n for n in expected_nodes} | {
             "T8MAGI2MultiReference", "T8MAGI2ReferencePrompt", "T8MAGI2ReferencePreview", "T8MAGI2BatchSampler",
-            "T8MAGI2Shot", "T8MAGI2ShotSampler", "T8MAGI2PromptList", "T8MAGI2ExpertPolicy", "T8MAGI2FitqExperts",
+            "T8MAGI2Shot", "T8MAGI2ShotSampler", "T8MAGI2PromptList", "T8MAGI2ExpertPolicy", "T8MAGI2FitqExperts", "T8MAGI2FITQPrecision",
             "T8MAGI2Status", "T8MAGI2LoRA", "T8MAGI2NativeLoRA", "T8MAGI2ComfyLoader", "T8MAGI2ToModel", "T8MAGI2FromModel",
             "T8MAGI2NativeLoader", "T8MAGI2NativeSampler", "T8MAGI2NativeVAELoader",
             "T8MAGI2JointGuide", "T8MAGI2JointNoise", "T8MAGI2JointResult", "T8MAGI2PairedSchedule", "T8MAGI2Refine",
