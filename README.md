@@ -51,7 +51,21 @@ python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
 
 分片位于 `ComfyUI/models/magi2/MAGI-2-FITQ/` 下的 `2.25bpw` 或 `1.35bpw`。本节点按层读取，单体文件无法直接替代分片。已有 [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) 可使用 68 / 69 号工作流。
 
-可选的 Windows 读取加速器只附源码。在装有 MSVC 和 Windows SDK 的 x64 Native Tools 命令行中，从节点目录运行 `python tools/build_win_io.py`。已有其他 T8 MAGI-2 节点时只保留一份启用，避免同名冲突。
+只启用一份 T8 MAGI-2 节点，避免同名冲突。
+
+<details>
+<summary>可选加速 · 在 Windows 本地编译 CPU 解包与文件读取模块</summary>
+
+这两项只附源码。安装 MSVC 和 Windows SDK 后，在 x64 Native Tools 命令行中进入节点目录，使用 ComfyUI 的 Python。CPU 解包模块需要 AVX2 和 F16C。
+
+```bat
+python tools/build_native.py
+python tools/build_win_io.py
+```
+
+重启后会自动探测 CPU 解包模块。Windows 读取模块还需要在启动 ComfyUI 的同一个 CMD 窗口执行 `set MAGI2_T8_NATIVE_IO=1`，默认关闭。可以分别试用，在相同工作流下比较。
+
+</details>
 
 ## 模型目录结构图
 

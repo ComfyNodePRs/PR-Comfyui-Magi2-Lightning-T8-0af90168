@@ -51,7 +51,21 @@ python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
 
 Place the `2.25bpw` or `1.35bpw` directory under `ComfyUI/models/magi2/MAGI-2-FITQ/`. The streaming loader expects layer shards. Single-file checkpoints require a different layout. Existing [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) users can start with workflows 68 / 69.
 
-The optional Windows I/O worker ships as source. Run `python tools/build_win_io.py` in the node directory from the x64 Native Tools prompt with MSVC and the Windows SDK. Enable only one copy of the T8 MAGI-2 nodes to prevent duplicate IDs.
+Enable only one copy of the T8 MAGI-2 nodes to prevent duplicate IDs.
+
+<details>
+<summary>Optional Windows builds for CPU unpacking and file reads</summary>
+
+Both extensions ship as source. From an x64 Native Tools prompt with MSVC and the Windows SDK, enter the node directory and use ComfyUI’s Python. CPU unpacking requires AVX2 and F16C.
+
+```bat
+python tools/build_native.py
+python tools/build_win_io.py
+```
+
+ComfyUI detects the CPU unpacker on restart. The Windows I/O worker is off by default. To try it, run `set MAGI2_T8_NATIVE_IO=1` in the same CMD window before starting ComfyUI. Compare each option separately with the same workflow.
+
+</details>
 
 ## Model folder layout
 
