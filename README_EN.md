@@ -6,11 +6,17 @@ Generate video with synchronized audio in ComfyUI from text, images, video and s
 
 > **Non-commercial use only.** The [MAGI license](LICENSE) applies to the materials, derivatives and outputs, including the commercial restrictions in Section III, training restrictions in Section V.2 and the Acceptable Use Policy in Annex 1. Commercial use requires separate prior written authorization.
 
-![Pouring tea in a bamboo courtyard · FITQ 2.25bpw · 8 steps](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea.gif)
+![Pouring tea in a bamboo courtyard · FITQ 2.25bpw · 8 steps](docs/media/tea.gif)
 
 Tea in a bamboo courtyard · Text only · 848×480 · 8 full steps · No acceleration LoRA
 
-[With audio](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [Preview workflow](example_workflows/benchmarks/tea-sage-sol.json) · [Canvas](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflow.png)
+[With audio](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [Preview workflow](example_workflows/benchmarks/tea-sage-sol.json) · [Canvas](docs/media/tea-canvas.png)
+
+## ComfyUI workflow
+
+**Tea in a bamboo courtyard · FITQ 2.25bpw**　Set the cache, prompt and sampler from left to right. The save node shows the clip from this run.
+
+![Complete ComfyUI canvas with model loading, joint sampling, decoding and output preview](docs/media/tea-canvas.png)
 
 ## Performance on the same laptop
 
@@ -47,6 +53,14 @@ Place the `2.25bpw` or `1.35bpw` directory under `ComfyUI/models/magi2/MAGI-2-FI
 
 The optional Windows I/O worker ships as source. Run `python tools/build_win_io.py` in the node directory from the x64 Native Tools prompt with MSVC and the Windows SDK. Enable only one copy of the T8 MAGI-2 nodes to prevent duplicate IDs.
 
+## Model folder layout
+
+**Pick one diffusion model.** Both FITQ variants can coexist in separate folders and share the audio statistics file. LoRAs go under `models/loras/`.
+
+![ComfyUI file tree for FITQ, INT4, GGUF, vision, VAEs and LoRAs](docs/media/model-layout-en.png)
+
+**[File-by-file download links, destinations and verification](docs/model-layout_EN.md)**
+
 ## Choose a workflow
 
 Restart ComfyUI, drag a canvas JSON into the window, select the weights and queue the prompt. For API use, choose the corresponding file under `api/`.
@@ -56,6 +70,18 @@ Restart ComfyUI, drag a canvas JSON into the window, select the weights and queu
 - **References and LoRAs** · [Two images](example_workflows/45_T8_FITQ_双图8步.json) · [Image, video and audio](example_workflows/04_T8_图视频音混参.json) · [Native KSampler + LoRA](example_workflows/43_T8_原生KSampler_双图与LoRA.json) · [All workflows](example_workflows/)
 
 Start with `sage_fine` for detail. For extra speed, `sage_sol_fast` keeps Sage at both ends and switches to sparse attention in between. Motion details can change. Cache limits apply to cached weights only.
+
+### Controls and connections
+
+Select a screenshot to open the full canvas. For the two-image examples, copy `aviator.jpg` and `fox.jpg` from [sample_inputs](sample_inputs/) to `ComfyUI/input/`, or select your own images.
+
+| [71 · Low VRAM](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) | [73 · Stack two LoRAs](example_workflows/FITQ-1.35/73_T8_FITQ_1.35bpw_低显存_双LoRA_480P_5秒_内存缓存4GiB.json) |
+|---|---|
+| [![Cache and model settings](docs/media/low-memory.png)](docs/media/low-full.png) | [![Two optional LoRA nodes](docs/media/loras.png)](docs/media/loras-full.png) |
+
+| [77 · Reference order](example_workflows/FITQ-1.35/77_T8_FITQ_1.35bpw_双图多参_2秒_内存缓存4GiB.json) | [78 · Native KSampler](example_workflows/FITQ-1.35/78_T8_FITQ_1.35bpw_原生KSampler_双图_LoRA_2秒_内存缓存4GiB.json) |
+|---|---|
+| [![Two sample images connected to the reference node](docs/media/reference.png)](docs/media/reference-full.png) | [![LoRA and native joint sampling](docs/media/native.png)](docs/media/native-full.png) |
 
 ## Credits and license
 

@@ -6,11 +6,17 @@
 
 > **仅限非商业用途。** MAGI 材料、衍生模型和输出受 [MAGI 许可全文](LICENSE) 约束，包括第 III 节的商业使用限制、第 V.2 节的训练限制及附件 1 的可接受使用政策。商业使用须事先取得单独书面授权。
 
-![竹院倒茶 · FITQ 2.25bpw · 8 步实测片段](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea.gif)
+![竹院倒茶 · FITQ 2.25bpw · 8 步实测片段](docs/media/tea.gif)
 
 竹院倒茶 · 纯文本生成 · 848×480 · 完整 8 步 · 无加速 LoRA
 
-[有声原片](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [同款工作流](example_workflows/benchmarks/tea-sage-sol.json) · [节点图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflow.png)
+[有声原片](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [同款工作流](example_workflows/benchmarks/tea-sage-sol.json) · [节点图](docs/media/tea-canvas.png)
+
+## 工作流界面
+
+**竹院倒茶 · FITQ 2.25bpw**　按从左到右的顺序设置缓存、提示词和采样参数。右侧保存节点显示本次测试的原片。
+
+![ComfyUI 完整画布，包含权重加载、音视频联合采样、解码和输出预览](docs/media/tea-canvas.png)
 
 ## 同机实测
 
@@ -47,6 +53,14 @@ python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
 
 可选的 Windows 读取加速器只附源码。在装有 MSVC 和 Windows SDK 的 x64 Native Tools 命令行中，从节点目录运行 `python tools/build_win_io.py`。已有其他 T8 MAGI-2 节点时只保留一份启用，避免同名冲突。
 
+## 模型目录结构图
+
+**扩散模型任选一档。** 两档 FITQ 可以并存，分别保留完整分片。音频统计文件可共用。LoRA 放在 `models/loras/`。
+
+![ComfyUI 模型放置结构，包含 FITQ、INT4、GGUF、视觉组件、VAE 和 LoRA](docs/media/model-layout-zh.png)
+
+**[查看每个文件的下载地址、保存位置和校验方法](docs/model-layout.md)**
+
 ## 选择工作流
 
 重启 ComfyUI，将画布 JSON 拖入窗口，选好权重后运行。调用接口用相邻的 `api/` 目录。
@@ -56,6 +70,18 @@ python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
 - **参考与 LoRA** · [双图](example_workflows/45_T8_FITQ_双图8步.json) · [图、视频、声音](example_workflows/04_T8_图视频音混参.json) · [原生 KSampler + LoRA](example_workflows/43_T8_原生KSampler_双图与LoRA.json) · [全部工作流](example_workflows/)
 
 追求细节先用 `sage_fine`。想再快些可试 `sage_sol_fast`，它保留首尾的 Sage 计算，中间步骤采用稀疏注意力，可能改变运动细节。缓存上限只约束权重缓存。
+
+### 界面细节与接线
+
+点击下图查看完整画布。双图示例先把 [sample_inputs](sample_inputs/) 中的 `aviator.jpg` 和 `fox.jpg` 复制到 `ComfyUI/input/`，也可以直接选择自己的图片。
+
+| [71 · 低显存加载](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) | [73 · 双 LoRA 叠加](example_workflows/FITQ-1.35/73_T8_FITQ_1.35bpw_低显存_双LoRA_480P_5秒_内存缓存4GiB.json) |
+|---|---|
+| [![低显存缓存与模型选择](docs/media/low-memory.png)](docs/media/low-full.png) | [![两个可选的 LoRA 节点](docs/media/loras.png)](docs/media/loras-full.png) |
+
+| [77 · 双图参考顺序](example_workflows/FITQ-1.35/77_T8_FITQ_1.35bpw_双图多参_2秒_内存缓存4GiB.json) | [78 · 原生 KSampler 接线](example_workflows/FITQ-1.35/78_T8_FITQ_1.35bpw_原生KSampler_双图_LoRA_2秒_内存缓存4GiB.json) |
+|---|---|
+| [![两张示例图与多参节点](docs/media/reference.png)](docs/media/reference-full.png) | [![LoRA 与原生联合采样](docs/media/native.png)](docs/media/native-full.png) |
 
 ## 来源与许可
 
