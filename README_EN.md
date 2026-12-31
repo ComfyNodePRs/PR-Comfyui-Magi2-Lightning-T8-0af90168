@@ -1,0 +1,72 @@
+[简体中文](README.md)　/　**English**
+
+# MAGI-2 Lightning · T8
+
+Generate video with synchronized audio in ComfyUI from text, images, video and sound. Combine references, stack LoRAs, use native KSampler and stream weights from NVMe.
+
+> **Non-commercial use only.** The [MAGI license](LICENSE) applies to the materials, derivatives and outputs, including the commercial restrictions in Section III, training restrictions in Section V.2 and the Acceptable Use Policy in Annex 1. Commercial use requires separate prior written authorization.
+
+![Pouring tea in a bamboo courtyard · FITQ 2.25bpw · 8 steps](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea.gif)
+
+Tea in a bamboo courtyard · Text only · 848×480 · 8 full steps · No acceleration LoRA
+
+[With audio](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 seconds](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [Preview workflow](example_workflows/benchmarks/tea-sage-sol.json) · [Canvas](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflow.png)
+
+## Performance on the same laptop
+
+**Up to 5.62× vs the original wrapper** in a short INT4 test. Two runs of [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/d175746d8b1dec6df2771ec699d4556c76f9d61e) gave **3.56×** and **5.62×** speedups for T8. The larger ratio reflects a disk slowdown in the baseline. T8 used dual SSDs. These ratios do not predict 480p performance.
+
+A separate **FITQ 2.25bpw** test used an RTX 5090 Laptop 24 GB, 64 GB RAM and one NVMe drive at 848×480, 25 fps, 3 seconds requested, 8 steps. WF ran a local FITQ port of [WF-MAGI2 v4.1.0](https://github.com/Work-Fisher/WF-MAGI2/releases/tag/v4.1.0).
+
+| Attention | T8 total | WF total | Time saved | Peak VRAM T8 / WF |
+|---|---:|---:|---:|---:|
+| Sage Fine | **516.67 s** | 671.77 s | 23.1% | 16.82 / 18.19 GiB |
+| Sage + SOL | **491.50 s** | 645.52 s | 23.9% | 16.78 / 18.15 GiB |
+
+Totals include encoding, sampling, decoding and saving. Both processed the same latent lengths and exported 78 and 75 frames respectively. One run per setup, with different cache strategies. [Step timings, memory and all four clips](docs/validation.md)
+
+## Installation and weights
+
+Use a BF16-capable NVIDIA GPU and local NVMe. Tested on Windows with Python 3.12 and PyTorch 2.13 for CUDA 13.0. Keep ComfyUI’s PyTorch 2.8+ and matching torchvision. The accelerated examples require a compatible Triton build. We tested `triton-windows` 3.7.1.post27.
+
+Search [ComfyUI Manager](https://registry.comfy.org/nodes/magi2-lightning-t8) for `magi2-lightning-t8` by `t8star`. To install manually, run the following from the ComfyUI directory using its Python environment.
+
+```shell
+git clone https://github.com/T8mars/Comfyui-Magi2-Lightning-T8.git custom_nodes/Comfyui-Magi2-Lightning-T8
+python -m pip install -r custom_nodes/Comfyui-Magi2-Lightning-T8/requirements.txt
+```
+
+Run these two commands inside the installed node directory. The first downloads only shared components, about 22.74 GB. The second fetches [FITQ shards](https://huggingface.co/IHaBiS/MAGI-2-FITQ) at 2.25bpw (152.26 GB). For the smaller 99.17 GB option, substitute `--bpw 1.35`. Pick one. Both support resuming.
+
+```shell
+python tools/download_int4.py --components-only --models-dir ../../models/magi2
+python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
+```
+
+Place the `2.25bpw` or `1.35bpw` directory under `ComfyUI/models/magi2/MAGI-2-FITQ/`. The streaming loader expects layer shards. Single-file checkpoints require a different layout. Existing [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) users can start with workflows 68 / 69.
+
+The optional Windows I/O worker ships as source. Run `python tools/build_win_io.py` in the node directory from the x64 Native Tools prompt with MSVC and the Windows SDK. Enable only one copy of the T8 MAGI-2 nodes to prevent duplicate IDs.
+
+## Choose a workflow
+
+Restart ComfyUI, drag a canvas JSON into the window, select the weights and queue the prompt. For API use, choose the corresponding file under `api/`.
+
+- **FITQ 2.25** · [64 Low VRAM, 5 s](example_workflows/64_T8_FITQ_低显存_480P_5秒.json) / [65 Low VRAM, 10 s](example_workflows/65_T8_FITQ_低显存_480P_10秒.json) with an 8 GiB host weight cache and experimental 20 fps.
+- **FITQ 1.35** · [71 Small model, 5 s](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) · [Shard guide (Chinese)](docs/fitq-135.md) · Experimental, 4 GiB host weight cache. About 35% smaller on disk. VRAM savings vary.
+- **References and LoRAs** · [Two images](example_workflows/45_T8_FITQ_双图8步.json) · [Image, video and audio](example_workflows/04_T8_图视频音混参.json) · [Native KSampler + LoRA](example_workflows/43_T8_原生KSampler_双图与LoRA.json) · [All workflows](example_workflows/)
+
+Start with `sage_fine` for detail. For extra speed, `sage_sol_fast` keeps Sage at both ends and switches to sparse attention in between. Motion details can change. Cache limits apply to cached weights only.
+
+## Credits and license
+
+An independent T8 modification of [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper). Thanks to [IHaBiS](https://huggingface.co/IHaBiS/MAGI-2-FITQ), [FITQ](https://github.com/Morrowmake/fitq), [WF-MAGI2](https://github.com/Work-Fisher/WF-MAGI2) and [LightX2V](https://light-ai.top/LightX2V-BLOG/posts/MAGI-2-Inference-Optimization/).
+
+[LICENSE](LICENSE) · [NOTICE](NOTICE) · [Changes](docs/changes.md) · [Third-party licenses](THIRD_PARTY_LICENSES.md)
+
+Copyright © 2026 SANDAI PTE. LIMITED. All rights reserved.
+
+## T8
+
+[Bilibili](https://space.bilibili.com/385085361) · [YouTube](https://www.youtube.com/@T8star-Aix/) · [API](https://api.seedance.nz/sign-up?aff=5f4w) · [Free gallery](https://www.openzhenzhen.com) · [Online AI apps](https://www.runninghub.ai/zh-cn/user-center/1907375370302308353/userPost?inviteCode=rh-v1121) · [ComfyUI bundle](https://pan.quark.cn/s/264edb7e36bd) · [Hugging Face](https://huggingface.co/t8star)
+
+The API and online app links contain referral parameters. Local installation and inference require neither service.

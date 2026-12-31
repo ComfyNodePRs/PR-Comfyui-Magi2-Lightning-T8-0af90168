@@ -1,0 +1,578 @@
+[
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "LICENSE",
+    "path": "MAGI-2-INT4-ConvRot/LICENSE",
+    "size": 25277,
+    "sha256": null,
+    "git_blob": "26c76452498e6319c4fff97dcd8406903020e43b"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "NOTICE",
+    "path": "MAGI-2-INT4-ConvRot/NOTICE",
+    "size": 10186,
+    "sha256": null,
+    "git_blob": "081860b826f86fb226bba3a152ee453ca5e8e74c"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "README.md",
+    "path": "MAGI-2-INT4-ConvRot/README.md",
+    "size": 13737,
+    "sha256": null,
+    "git_blob": "51736aa8583b1675085d96b6a4811a88e47bae70"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "SHA256SUMS",
+    "path": "MAGI-2-INT4-ConvRot/SHA256SUMS",
+    "size": 4059,
+    "sha256": null,
+    "git_blob": "9060f45afc524c3f58fb7805dba7fb56cde6a074"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "audio_latent_stats.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/audio_latent_stats.safetensors",
+    "size": 672,
+    "sha256": "5a8b278f115f7dc8e4ef2a3a6b3e49037e380383d6c8f2d9e715eaa44098ff2d",
+    "git_blob": "01f191f63d67dc1be21eb1eda195507f8c850d8e"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00001-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00001-of-00041.safetensors",
+    "size": 525632552,
+    "sha256": "4119af1f57484e76b69dd28f8c945f3bdb0093cea735a2b30d90db542c855845",
+    "git_blob": "35c2372180e85f7412465ef5364bf09dd973d76c"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00002-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00002-of-00041.safetensors",
+    "size": 642546020,
+    "sha256": "d8b92bcbb1cbd0ea1746a73e918005404a2c2068c667e7f4596f983577a0de98",
+    "git_blob": "b3e7a9ea6705472eb659980836d287ee6379484e"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00003-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00003-of-00041.safetensors",
+    "size": 642546020,
+    "sha256": "e237fe356eb866699e84280970a4aa3fc66e288f1389cc034188549db8401ba0",
+    "git_blob": "08a44ee322efc88201e0f132401f3fdff7d84ee2"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00004-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00004-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "db366d13cb50bf5f0f5e8b2a3e22fdef6be554fe6761a94883e48b9ccf27bde0",
+    "git_blob": "f66ff2211c7833e7c4847fbea09945d732b4aa54"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00005-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00005-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "da1b970bbc1903ae35a991af19ba66b001707e8cceddac8bc7a71d1c28b889e8",
+    "git_blob": "c891dc10159847eddc57ae0a2f571cc412d32e69"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00006-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00006-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "498064214ba13f2b3d6f810b55b248521effeb0c0eded2cfb09a2b5012b28b87",
+    "git_blob": "15fb074b4353c98598c9d73e0c4a3d71bc71c90a"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00007-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00007-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "5a9cfee39bc1392a7bd005f4024865ef2af96750602568387ff9b9199cfb8648",
+    "git_blob": "31f9bfb4a036e5f2d1e911238b2c955e86722388"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00008-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00008-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "aa21880b86ac1a172b35c8c0d99f33e60dfa7ff8a2d182e856208cb548c78307",
+    "git_blob": "e6c4e56e0903f6fb1b5d9a6fcff2d319c3f4de9e"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00009-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00009-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "0bb625a24b0a5df7399c4829a1c21ae05516b1da71ec5c822f7a02ce85b6debf",
+    "git_blob": "a04e77f67b888dc6c84ed712854b8e2f1a42357d"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00010-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00010-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "ee1a6f464e6b5fce122d861eb1f3be7f7260b9c7cbdf1c85af9502707559d758",
+    "git_blob": "7ba88f62f463fdf55278adaed2d22271a00f4700"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00011-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00011-of-00041.safetensors",
+    "size": 6715489556,
+    "sha256": "4ba46294657b21012af63c8f518c37b15283a0228d4dd3f0eb336a2a883e086a",
+    "git_blob": "551a8c14befc264889a9dd8fe73d5598148d24fa"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00012-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00012-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "f6a61c34fd7e013a606d3eb4d634ee927cbac573808767fe3f04a3f1c1e173e6",
+    "git_blob": "ec2209671f9c4fbe90542381f5bbd44b94d96017"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00013-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00013-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "c65031a6b05bc3086c1aa3aba02d1f297e5b7411fb56963c21f11928dc42c663",
+    "git_blob": "9abc5f7831ad1def098c876da8cebd317f0982fb"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00014-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00014-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "4f8456bb7d7a7fabd21b6ab6dbaca02a4cb91b60e883e8891ecc1a7747e62eea",
+    "git_blob": "c222f8208473df47d4a9995d64574b64fae57971"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00015-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00015-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "19b7740d3663142aea77a26d9a5329c06c7bd833509235a42c9add5706db6146",
+    "git_blob": "fec62faefa85061172a1556e90254a15c35fc92c"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00016-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00016-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "ae2ce9387ed0c63841aa354a91c533374e4c871425153c7066dbb3731951e8e2",
+    "git_blob": "4d76c31cebbbc9558aef3897626b05f13690cbc6"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00017-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00017-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "c7a6a56352414e8828a1fb642d13c460f2f286a5d800d3844d7dc7d6ef1d99eb",
+    "git_blob": "acaba9ae4c131f245ea5b9149ad72db8e8cfffeb"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00018-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00018-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "6c87bf19fb56f6bae5893a429aba105850b50c4e243c6e140c18ee77ce2a3978",
+    "git_blob": "bae21fbadc500b2952993280d9464fea42190b55"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00019-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00019-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "a2f02a9f12e94a3bba08bf887cee8f3a3dbc00d7ef3774e92995396e83675fde",
+    "git_blob": "3258c53a62aa99daa65e2353e14974f196c066fa"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00020-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00020-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "ddadf3e4c7f6f46e281f634490ed02249bfe01ed7ae6d2772a4821133c934997",
+    "git_blob": "01dcabb6e099533a19bbf12ba774ca4cf5654496"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00021-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00021-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "e5877544ac2605cb25ea69d69327ab96a1be23317affb0f4b2727a0a744a596f",
+    "git_blob": "feb8dcd1df862f56528fc446166b06b82ff60ee2"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00022-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00022-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "6934bb868d3275c19f417f26899459cc9d57a1524e361431f0027bce94c146ef",
+    "git_blob": "54d13c0efae07a3736d746510401cbf774af4229"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00023-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00023-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "667faba7983269a331a511a5a5c18d51aa57eec16d2a60de244c3ce65903e747",
+    "git_blob": "61b774b3b30d2ea45c94c533a90680ec8802f7ec"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00024-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00024-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "51e2fb21cc08835906d94ba9987f46b369a867d548886eab0db74b8d0f7bde66",
+    "git_blob": "21e7a705b032b9909dab03373f94cf5317684f7f"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00025-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00025-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "04c059361bd88ce2d80e93e59a26bd4ac71fe95f20b19aeb60f217b1b9f73e5d",
+    "git_blob": "02300b8201febf64822cb216fe04397330efd4b6"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00026-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00026-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "5151d99c39d6af20e9f10497606e3dda0ba692e0d75970dbeabfd8a07970c8e3",
+    "git_blob": "73057b889210f847cea8057bf9e65f07389a5903"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00027-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00027-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "1033717f36a649ca7727766a749d7af532b0fe1b26db8aba4a9a90422252022b",
+    "git_blob": "b2acf3eda4488ba0462be3d2a20f664406157577"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00028-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00028-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "b34e1ac9620c9429bbd2b03b7307c388bfa198083b11a052e25e2cb08013bf7c",
+    "git_blob": "d6b64624534179c41b18cbef3a5557bf133ed404"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00029-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00029-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "14e4e3c289441a9a29875ea28375cc56b6786d8ff8bb22181f06321496f266bb",
+    "git_blob": "e9c2ca2b659094edddccd4dbec4cd171ad576561"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00030-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00030-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "11d3ab2bf129206b954fe8fdba65c964626e0d63fd31746a08588ba473aa382d",
+    "git_blob": "250dff3d5d822dcd4b0fb85168de3e1cfa200551"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00031-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00031-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "b4a09eeefd16728eb1c4436a8791ab78ea8bb0761969b7f256a7962aac58cb2f",
+    "git_blob": "4c5e39db86d2fb4da3cf41083172c4b150079c4a"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00032-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00032-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "71b33b239ec23fcb5c19ba7b7d2d50991604046b671d003bb3249b02e3edcd83",
+    "git_blob": "108f426cd30502b516e6746b37758708f1021e30"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00033-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00033-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "f48722edc2b4e6ee84e3b36f5184a8b21cc423abec0d3950f6998c3c7d3f500f",
+    "git_blob": "1eba3953e0ee494465c044ea444942f55e3f0246"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00034-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00034-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "34ea32a4fa74a11a9c113e54f71eeb5ab7a74f55ca81fa70713f95acf35a1b77",
+    "git_blob": "6f5f04cfdba0009db8073ccda67d9d67e3715f92"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00035-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00035-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "901e40323bd834c1774ceced1eb2b4f57e5cb41e75006bc57070e25bd652f256",
+    "git_blob": "f02f3805d42cb255a03fa14770edae9eaf0eba0c"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00036-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00036-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "d48d49d6f5daefb1fdcf3cfcab1eada48e3b942c075910d9a65f64a58a5a327f",
+    "git_blob": "635416818f80b38478e0e6a4ac000161aa81ce89"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00037-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00037-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "64584b2747fc3eb35e1d6a40ea043e396b8a3125b3e2427f0af999cebd380593",
+    "git_blob": "f5b9aa80c5c51ad4dd66fb543e15e35f7377b08d"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00038-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00038-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "1755b354dd59ba3e90abaec9549cdc781f76e5c86aa28faf1d349bc7670c7865",
+    "git_blob": "bc52613dfc92e3d1a89b934a05d2cf294b4a2618"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00039-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00039-of-00041.safetensors",
+    "size": 6715489596,
+    "sha256": "fd925a96e973cfd68b6f0729ccbf1a3094270a711174e2f15276f21226d6008b",
+    "git_blob": "2b58fe905b3521beef57cfe2eb6910ece48c19d2"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00040-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00040-of-00041.safetensors",
+    "size": 642546044,
+    "sha256": "d10ce77c3b61b24c253d50448dd2d737dcbb88c9722b5a3bddb398ccd1bd4b71",
+    "git_blob": "97d705c99971f547fb19e7dd0712415a25329a04"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model-00041-of-00041.safetensors",
+    "path": "MAGI-2-INT4-ConvRot/model-00041-of-00041.safetensors",
+    "size": 642546044,
+    "sha256": "a2dcaf8cce32f7dafeea084d937318737b957148bff538a0860b2b61d65f041f",
+    "git_blob": "f48115ae163d820c80b2af49909dabc6df73ac89"
+  },
+  {
+    "repo": "mesmertech/MAGI-2-INT4-ConvRot",
+    "revision": "8896fed3ef8ee20b12bc317a4283e4247e6931da",
+    "source": "model.safetensors.index.json",
+    "path": "MAGI-2-INT4-ConvRot/model.safetensors.index.json",
+    "size": 140743,
+    "sha256": null,
+    "git_blob": "bbe9822a9732e075a0d15f89126ed958dbf87f1c"
+  },
+  {
+    "repo": "unsloth/Qwen3.5-27B-GGUF",
+    "revision": "3221f178a6b842d04f1fb42f1c413534adcc0a6a",
+    "source": "Qwen3.5-27B-Q4_K_M.gguf",
+    "path": "Qwen3.5-27B-Q4_K_M.gguf",
+    "size": 16740812704,
+    "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806",
+    "git_blob": "a5fcb9c9d1338fa713660fc2a918be7347bff102"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": ".gitattributes",
+    "path": "turbo_vae/.gitattributes",
+    "size": 1519,
+    "sha256": null,
+    "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": "LICENSE",
+    "path": "turbo_vae/LICENSE",
+    "size": 25277,
+    "sha256": null,
+    "git_blob": "26c76452498e6319c4fff97dcd8406903020e43b"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": "NOTICE",
+    "path": "turbo_vae/NOTICE",
+    "size": 10186,
+    "sha256": null,
+    "git_blob": "081860b826f86fb226bba3a152ee453ca5e8e74c"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": "README.md",
+    "path": "turbo_vae/README.md",
+    "size": 2256,
+    "sha256": null,
+    "git_blob": "9ea199c3f3d179c2e99b91bf9a32335bc3bbfa80"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": "config.json",
+    "path": "turbo_vae/config.json",
+    "size": 700,
+    "sha256": null,
+    "git_blob": "dbf87cd6297bc7aa911fc4e00b7b0f38bf3e8157"
+  },
+  {
+    "repo": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "source": "model.safetensors",
+    "path": "turbo_vae/model.safetensors",
+    "size": 428501176,
+    "sha256": "7cb0c2478cbfa51d34634a290cbb17b4f8225708370d0f21d3f468d20c542b94",
+    "git_blob": "08451e5ca1d3edfafc904faef94fd0291c7b7740"
+  },
+  {
+    "repo": "earlab/EAR_VAE",
+    "revision": "5950873f1bca6d105fb873af8b68f43b05380093",
+    "source": "pretrained_weight/ear_vae_44k.pyt",
+    "path": "ear_vae.pyt",
+    "size": 591453838,
+    "sha256": "0362dc7e96566869747dbe079b0a6d71c090b0a3a5d5077779e7be17c096d9d5",
+    "git_blob": "0892795da8b91a23acfe4859978895b7cd046b99"
+  },
+  {
+    "repo": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "source": "Wan2.2_VAE.pth",
+    "path": "Wan2.2_VAE.pth",
+    "size": 2818839170,
+    "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36",
+    "git_blob": "2264ad59a1f3be73cf56ff0dcf7d0a8e06efe8ed"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "chat_template.jinja",
+    "path": "qwen35-vision/chat_template.jinja",
+    "size": 7756,
+    "sha256": null,
+    "git_blob": "a585dec894e63da457d9440ec6aa7caa16d20860"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "config.json",
+    "path": "qwen35-vision/config.json",
+    "size": 4134,
+    "sha256": null,
+    "git_blob": "bde2be7f34a16fcdf78b9050319cdb330a15fecd"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "model.safetensors-00011-of-00011.safetensors",
+    "path": "qwen35-vision/model.safetensors-00011-of-00011.safetensors",
+    "size": 2148512760,
+    "sha256": "d947ce7483c4109b55039f1359f4494d22390cf123568100abd89816802f097d",
+    "git_blob": "82c72b2b06aab1ffd1b0e9618afb4b7ee2bfbc0b"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "model.safetensors.index.json",
+    "path": "qwen35-vision/model.safetensors.index.json",
+    "size": 126601,
+    "sha256": null,
+    "git_blob": "a7726bc7355fa586dd0c55f3b4adc410461e9318"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "preprocessor_config.json",
+    "path": "qwen35-vision/preprocessor_config.json",
+    "size": 390,
+    "sha256": null,
+    "git_blob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "tokenizer.json",
+    "path": "qwen35-vision/tokenizer.json",
+    "size": 12807982,
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "git_blob": "a73a846725794819aa6e1c9e97d8dc9671c2006d"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "tokenizer_config.json",
+    "path": "qwen35-vision/tokenizer_config.json",
+    "size": 16710,
+    "sha256": null,
+    "git_blob": "eda48d3e75a8e59a8479ee4ec8b37f76e711d9c1"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "source": "video_preprocessor_config.json",
+    "path": "qwen35-vision/video_preprocessor_config.json",
+    "size": 385,
+    "sha256": null,
+    "git_blob": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+  }
+]

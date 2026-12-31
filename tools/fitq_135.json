@@ -1,0 +1,353 @@
+[
+  {
+    "path": "1.35bpw/config.json",
+    "source": "1.35bpw/config.json",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2346,
+    "git_blob": "b57e651ca70fc157ea102f5697156b1aa904b6d9",
+    "sha256": null
+  },
+  {
+    "path": "1.35bpw/magi2_fitq_manifest.json",
+    "source": "1.35bpw/magi2_fitq_manifest.json",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 12560,
+    "git_blob": "51881445655d3b6045389d7e0fb297994aaf385e",
+    "sha256": null
+  },
+  {
+    "path": "1.35bpw/core.safetensors",
+    "source": "1.35bpw/core.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 24776866236,
+    "git_blob": "ee62e590c5de908b77aa3d0fdf5dcc75bf5f75cb",
+    "sha256": "e1cd5a232aa2b4e7ee9da2473868a069ca87e8324ff5d778abe4ecbd2f31c3b4"
+  },
+  {
+    "path": "1.35bpw/moe_layer_02.safetensors",
+    "source": "1.35bpw/moe_layer_02.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "ae6143ccf963425e98dc0891e8c56742c105705e",
+    "sha256": "979ea830693d6781ecf86790ba54a5bc2ae771c5f21d805b470d8c3538ae6b53"
+  },
+  {
+    "path": "1.35bpw/moe_layer_03.safetensors",
+    "source": "1.35bpw/moe_layer_03.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "1fe4a6548177717701eec1bd60567039fc1c5fb1",
+    "sha256": "3302066012379efb916c43c1c5932d4f33a0e980f75c5fca14db56822b5cf28c"
+  },
+  {
+    "path": "1.35bpw/moe_layer_04.safetensors",
+    "source": "1.35bpw/moe_layer_04.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "2f5e6fc406ae76863566f865f6ce32d2ab98349c",
+    "sha256": "f834250110921d940e8a6883009a53a3a755227bf3bc2b101efbc8b7a8fd796b"
+  },
+  {
+    "path": "1.35bpw/moe_layer_05.safetensors",
+    "source": "1.35bpw/moe_layer_05.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "8cd4f549f98a59b95a6831eb35ee5181071c17e8",
+    "sha256": "c6fb50e708448c93751b071a9b41289f9f4beb108dbacdc9020bcf28fe23c961"
+  },
+  {
+    "path": "1.35bpw/moe_layer_06.safetensors",
+    "source": "1.35bpw/moe_layer_06.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "38bf24967278c4928d6d3e2dd2f8824b821a9563",
+    "sha256": "ad9c67270caf2ddd8da610b0721acf60de3a1daa2e4abc0d3ab5f28207256181"
+  },
+  {
+    "path": "1.35bpw/moe_layer_07.safetensors",
+    "source": "1.35bpw/moe_layer_07.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "3284f90b95706b30156c74321ad89767b465da94",
+    "sha256": "3189c21427ac1656808457aa6bb62337885b650ba3b9cacba8c2aba8acbc9afa"
+  },
+  {
+    "path": "1.35bpw/moe_layer_08.safetensors",
+    "source": "1.35bpw/moe_layer_08.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "b715e3f842d035d1a495f3c26488992d914b65a0",
+    "sha256": "e2a0ce26f01c438dc092a3dd4156b4d243052a69e6fb91590f78666f24db81eb"
+  },
+  {
+    "path": "1.35bpw/moe_layer_09.safetensors",
+    "source": "1.35bpw/moe_layer_09.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788600,
+    "git_blob": "6c87b55d6f4296a33653e9a5c2d7b528a73119a5",
+    "sha256": "f066de374756e2e1befb59c57a7de49a7dec91d10073c94c616422b3aeca5049"
+  },
+  {
+    "path": "1.35bpw/moe_layer_10.safetensors",
+    "source": "1.35bpw/moe_layer_10.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "4fa0100ca597e4dee1fcefc258faf76c80cac165",
+    "sha256": "da414a92fa23dcf649833f474509ec5e69faacf0a3af538586fdf32a704f732c"
+  },
+  {
+    "path": "1.35bpw/moe_layer_11.safetensors",
+    "source": "1.35bpw/moe_layer_11.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "ac3978c4182a42d074707f3d8a13aca0aa6117e5",
+    "sha256": "e16bcd8b9d137c8b176aa98a50e114b77ca0655602c17001f626a05304361094"
+  },
+  {
+    "path": "1.35bpw/moe_layer_12.safetensors",
+    "source": "1.35bpw/moe_layer_12.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 1954570968,
+    "git_blob": "855516eb931903ac0883eaafb6ae8b1a4a6b9723",
+    "sha256": "700a9bd17f2cab563e3ec8be1ac2f5b814b1ff33f02e31d0415b45d445ff60b6"
+  },
+  {
+    "path": "1.35bpw/moe_layer_13.safetensors",
+    "source": "1.35bpw/moe_layer_13.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "763dd5ad84cd623dfb5378a06f0dd5df34858876",
+    "sha256": "539f4028e76382804f371f0642c1b7e3da636b3c5d2bc1e25bc7213bf486b363"
+  },
+  {
+    "path": "1.35bpw/moe_layer_14.safetensors",
+    "source": "1.35bpw/moe_layer_14.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "93de94e64e51ac7dc5f91a099460fe3bd7ff87a6",
+    "sha256": "a2e661628020f7dbf494169f87a7b7b1a713a69808ed951ce036dbf4962f21e1"
+  },
+  {
+    "path": "1.35bpw/moe_layer_15.safetensors",
+    "source": "1.35bpw/moe_layer_15.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "d9868e48350e46f13463962edd8569057b4b3d70",
+    "sha256": "8d9a53b77ee8bfa0121e4472a46efeaf2002720c99f2240183a49271799cd7cf"
+  },
+  {
+    "path": "1.35bpw/moe_layer_16.safetensors",
+    "source": "1.35bpw/moe_layer_16.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 1820353240,
+    "git_blob": "fad055299e3619ec5a1ee5de844eaa236bb38094",
+    "sha256": "073069cbecf1c32cc8c35f6def5105c8433d521114aae3d62ef8e1fe0933e49a"
+  },
+  {
+    "path": "1.35bpw/moe_layer_17.safetensors",
+    "source": "1.35bpw/moe_layer_17.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "b4ce64b3411ac768a235119b1a0ff0244a754fcc",
+    "sha256": "fe8ef22d36698a6709a23749222078b42943c353574ab1dfc28fbaf02131d13a"
+  },
+  {
+    "path": "1.35bpw/moe_layer_18.safetensors",
+    "source": "1.35bpw/moe_layer_18.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "05d055ca3b9e0513dd67824600e4c68fdd5a2d50",
+    "sha256": "4dc5ca3c95e8419d6a2322b37544097946d7a660aac26acd86d3e64294bbf71f"
+  },
+  {
+    "path": "1.35bpw/moe_layer_19.safetensors",
+    "source": "1.35bpw/moe_layer_19.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "3173ebffa7fce3b4f6a9fecaa7d039776fdc08aa",
+    "sha256": "83503d2aaed7c3f92f039d9281274b4bc9d0873b970251fcd38bdf0311b22ecb"
+  },
+  {
+    "path": "1.35bpw/moe_layer_20.safetensors",
+    "source": "1.35bpw/moe_layer_20.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 1820353240,
+    "git_blob": "9b0e241e60e5b5f1b53ad60f2b5baf7868426bba",
+    "sha256": "ad9eee794c3c348dd2ecff2992f610a3be76def2e7a26dc98835154136d20609"
+  },
+  {
+    "path": "1.35bpw/moe_layer_21.safetensors",
+    "source": "1.35bpw/moe_layer_21.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "67fc91d1da4bcdc3a7d2c885ad8cf99516786e93",
+    "sha256": "d167a10bc19f746b70ffc2ee70baf84675da7590411ed104cac2387e9c1debd8"
+  },
+  {
+    "path": "1.35bpw/moe_layer_22.safetensors",
+    "source": "1.35bpw/moe_layer_22.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "a71f279c9888f5b33d1601c8d3d3aacdd25461c1",
+    "sha256": "af1d8e3d78994f7b6370ac6cea71fbbbc3456752afff5f4de3b8cf313e5df516"
+  },
+  {
+    "path": "1.35bpw/moe_layer_23.safetensors",
+    "source": "1.35bpw/moe_layer_23.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "4f00eea6615f673cc9cef8488cee951b06c7af79",
+    "sha256": "2717c8359b6ee1a312fcca013ecaf0fcf9c29f8e3ddf01469a87a662efc8ace8"
+  },
+  {
+    "path": "1.35bpw/moe_layer_24.safetensors",
+    "source": "1.35bpw/moe_layer_24.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "a3c0a16977b637ac0da84ea50ce30cb5fe5d5e5c",
+    "sha256": "64bc38216f6af531dea9f979ad98a3a23a1723acf3573fdae24f57c50842b779"
+  },
+  {
+    "path": "1.35bpw/moe_layer_25.safetensors",
+    "source": "1.35bpw/moe_layer_25.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "d0133ac55e639e3b1768848768c9ecbff194e402",
+    "sha256": "970d723708bdef7f3b5d9077285b58d0b5e15f709aed9d6c140c2216110132e8"
+  },
+  {
+    "path": "1.35bpw/moe_layer_26.safetensors",
+    "source": "1.35bpw/moe_layer_26.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "f910eed37d3f6e8617116a2fad326101f780ebd3",
+    "sha256": "d735fc7f3ddb5c91068f112343dee75df1e8d9db9669fcc6c33f50a1acf0fdbd"
+  },
+  {
+    "path": "1.35bpw/moe_layer_27.safetensors",
+    "source": "1.35bpw/moe_layer_27.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "24efc25ebda459a40a121fda97c62410bde0a317",
+    "sha256": "94ca97c829f9c48ab1a450e16369cb8b0ad5d000a51409328b7d596e62f61506"
+  },
+  {
+    "path": "1.35bpw/moe_layer_28.safetensors",
+    "source": "1.35bpw/moe_layer_28.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "ec3f5f2e1030b5c88d2fcaa82db8f5132f69408a",
+    "sha256": "4275a53f78a6a1d987874431fe4d4ca9cfbb3d2475d3257c82cdf695d421e8e1"
+  },
+  {
+    "path": "1.35bpw/moe_layer_29.safetensors",
+    "source": "1.35bpw/moe_layer_29.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "e8176c27e3159b2c63211bd49e87ec2b0c3974af",
+    "sha256": "5a680a79df38b8cadcca4555c68afe720c57a8b08606fcede377de0d85c40485"
+  },
+  {
+    "path": "1.35bpw/moe_layer_30.safetensors",
+    "source": "1.35bpw/moe_layer_30.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "b231172b887e42d27ad184c63fbe97f284ce1260",
+    "sha256": "ea19a7ed1b9f01833ec7cab315e18ff0ec5a7377f8b5c340391743faf6ce397f"
+  },
+  {
+    "path": "1.35bpw/moe_layer_31.safetensors",
+    "source": "1.35bpw/moe_layer_31.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "f9241b105ab1a8a6e3f0aef22aaf48df6803a545",
+    "sha256": "eaaae693c64d2c665afdf7b30a94a5328654eb11bf4972566ae33586def66c0d"
+  },
+  {
+    "path": "1.35bpw/moe_layer_32.safetensors",
+    "source": "1.35bpw/moe_layer_32.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "01843cd4316680139abde20240be2ce1dcdcd61c",
+    "sha256": "89ca66ac7ddb1448420cd6e07b90a56d56eb7064b7ea1678c536ea36c7498d3e"
+  },
+  {
+    "path": "1.35bpw/moe_layer_33.safetensors",
+    "source": "1.35bpw/moe_layer_33.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "1e6e3ccd7310b43b1292bf23d6f2eacf97cbe8df",
+    "sha256": "f8ce988fc91be3b753dd94b2689a6611643e28d415927641cb45cc912ed46060"
+  },
+  {
+    "path": "1.35bpw/moe_layer_34.safetensors",
+    "source": "1.35bpw/moe_layer_34.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 1820353240,
+    "git_blob": "49089b9260526ca49f8a77c3123a3c57b89aed03",
+    "sha256": "bb381fe4b30763509c6a11dc563fd1e848cb06a5b78800e35d90a289362bf58e"
+  },
+  {
+    "path": "1.35bpw/moe_layer_35.safetensors",
+    "source": "1.35bpw/moe_layer_35.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "77dca5cb6ecc836a0285f0115abb9f943fd0b004",
+    "sha256": "4f6705bb083f1181cdf5eb0f5991a18e2b527640ddbed8199fbb278545b0f029"
+  },
+  {
+    "path": "1.35bpw/moe_layer_36.safetensors",
+    "source": "1.35bpw/moe_layer_36.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2088788736,
+    "git_blob": "146d9776e6a19cbb96103526a45995c5f69b1596",
+    "sha256": "37207ad66dac7bb692fa89b6eb0262c9c5af3ebea0a14e5d0dfe661223fc88c0"
+  },
+  {
+    "path": "1.35bpw/moe_layer_37.safetensors",
+    "source": "1.35bpw/moe_layer_37.safetensors",
+    "repo": "IHaBiS/MAGI-2-FITQ",
+    "revision": "fa76a47b76787df08007a27dd46b4c486b8e0b63",
+    "size": 2223006464,
+    "git_blob": "31846263e0de5523ae712adced476e1ec8591b98",
+    "sha256": "29fc7838aa3958762414770bdb4f2a9c9bc1338d5d895bdc00755009fff214da"
+  }
+]

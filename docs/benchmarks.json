@@ -1,0 +1,121 @@
+{
+  "configuration": {
+    "device": "RTX 5090 Laptop 24 GB",
+    "ram_gb": 64,
+    "nvme": 1,
+    "comfyui": "0.50.0",
+    "torch": "2.13.0+cu130",
+    "python": "3.12.13",
+    "model": "FITQ 2.25bpw",
+    "encoder": "Qwen3.5-27B-Q4_K_M.gguf",
+    "video_latents": 20,
+    "audio_latents": 135,
+    "tokens": 32070,
+    "frames_requested": 75,
+    "fps": 25,
+    "width": 848,
+    "height": 480,
+    "steps": 8,
+    "seed": 42,
+    "lora": false,
+    "runs_per_case": 1
+  },
+  "measurements": [
+    {
+      "engine": "T8",
+      "attention": "Sage Fine",
+      "output_frames": 78,
+      "total_seconds": 516.669,
+      "eight_steps_seconds": 478.3755,
+      "step_seconds": [
+        83.50312,
+        56.0083,
+        55.37124,
+        55.92194,
+        57.16077,
+        56.38238,
+        56.00069,
+        58.02707
+      ],
+      "median_steps_2_to_7_seconds": 56.0045,
+      "peak_board_gib": 16.8164,
+      "peak_process_working_set_gib": 20.06,
+      "peak_process_private_commit_gib": 40.946,
+      "sampling_mean_gpu_percent": 88.231,
+      "sampling_mean_gpu_watts": 98.717,
+      "sampling_system_ssd_read_gb": 984.712
+    },
+    {
+      "engine": "WF (local FITQ port)",
+      "attention": "Sage Fine",
+      "output_frames": 75,
+      "total_seconds": 671.765,
+      "eight_steps_seconds": 574.3,
+      "step_seconds": [
+        132.1,
+        62.3,
+        63.1,
+        63.0,
+        60.3,
+        63.9,
+        64.3,
+        65.3
+      ],
+      "median_steps_2_to_7_seconds": 63.05,
+      "peak_board_gib": 18.1914,
+      "peak_process_working_set_gib": 22.336,
+      "peak_process_private_commit_gib": 53.016,
+      "sampling_mean_gpu_percent": 75.017,
+      "sampling_mean_gpu_watts": 84.753,
+      "sampling_system_ssd_read_gb": 926.998
+    },
+    {
+      "engine": "WF (local FITQ port)",
+      "attention": "Sage + SOL",
+      "output_frames": 75,
+      "total_seconds": 645.524,
+      "eight_steps_seconds": 518.5,
+      "step_seconds": [
+        123.8,
+        56.9,
+        55.2,
+        56.1,
+        55.7,
+        55.2,
+        55.3,
+        60.3
+      ],
+      "median_steps_2_to_7_seconds": 55.5,
+      "peak_board_gib": 18.1494,
+      "peak_process_working_set_gib": 22.239,
+      "peak_process_private_commit_gib": 52.989,
+      "sampling_mean_gpu_percent": 75.855,
+      "sampling_mean_gpu_watts": 87.573,
+      "sampling_system_ssd_read_gb": 927.037
+    },
+    {
+      "engine": "T8",
+      "attention": "Sage + SOL",
+      "output_frames": 78,
+      "total_seconds": 491.496,
+      "eight_steps_seconds": 454.15,
+      "step_seconds": [
+        82.95342,
+        53.0509,
+        52.29081,
+        52.03308,
+        52.04312,
+        52.56754,
+        52.5996,
+        56.61158
+      ],
+      "median_steps_2_to_7_seconds": 52.4292,
+      "peak_board_gib": 16.7803,
+      "peak_process_working_set_gib": 20.091,
+      "peak_process_private_commit_gib": 40.964,
+      "sampling_mean_gpu_percent": 86.245,
+      "sampling_mean_gpu_watts": 99.106,
+      "sampling_system_ssd_read_gb": 978.722
+    }
+  ]
+}

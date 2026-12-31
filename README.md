@@ -1,1 +1,72 @@
-# Comfyui-Magi2-Lightning-T8
+**简体中文**　/　[English](README_EN.md)
+
+# MAGI-2 Lightning · T8
+
+在 ComfyUI 中用文字、图片、视频和声音生成有声短片。支持多参考、叠加 LoRA、原生 KSampler 和 NVMe 分层读取。
+
+> **仅限非商业用途。** MAGI 材料、衍生模型和输出受 [MAGI 许可全文](LICENSE) 约束，包括第 III 节的商业使用限制、第 V.2 节的训练限制及附件 1 的可接受使用政策。商业使用须事先取得单独书面授权。
+
+![竹院倒茶 · FITQ 2.25bpw · 8 步实测片段](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea.gif)
+
+竹院倒茶 · 纯文本生成 · 848×480 · 完整 8 步 · 无加速 LoRA
+
+[有声原片](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-t8-sage-sol.mp4) · [5 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-5s.mp4) · [10 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-10s.mp4) · [同款工作流](example_workflows/benchmarks/tea-sage-sol.json) · [节点图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflow.png)
+
+## 同机实测
+
+**相对原版最高测得 5.62×。** 对照 [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/d175746d8b1dec6df2771ec699d4556c76f9d61e) 的 INT4 小样，两次基线分别对应 **3.56×** 和 **5.62×**。后者遇到磁盘慢读，T8 使用双 SSD 优化。该倍数受存储影响，不能外推到 480P。
+
+下表是独立的 **FITQ 2.25bpw** 测试。RTX 5090 Laptop 24 GB，64 GB 内存，单 NVMe，848×480，25 fps，目标 3 秒，8 步。WF 使用本地适配 FITQ 的 [WF-MAGI2 v4.1.0](https://github.com/Work-Fisher/WF-MAGI2/releases/tag/v4.1.0)。
+
+| 注意力 | T8 整段 | WF 整段 | T8 节时 | 峰值显存 T8 / WF |
+|---|---:|---:|---:|---:|
+| Sage Fine | **516.67 s** | 671.77 s | 23.1% | 16.82 / 18.19 GiB |
+| Sage + SOL | **491.50 s** | 645.52 s | 23.9% | 16.78 / 18.15 GiB |
+
+整段含编码、采样、解码和保存。两边潜空间长度相同，原生导出分别为 78 和 75 帧。每档各跑一次，缓存与实现有差异。[逐步耗时、内存和四段原片](docs/validation.md)
+
+## 安装与权重
+
+优先使用 Windows、支持 BF16 的 NVIDIA 显卡和本地 NVMe。测试环境为 Python 3.12、PyTorch 2.13 CUDA 13.0。沿用 ComfyUI 的 PyTorch 2.8+ 和匹配的 torchvision。加速工作流需要匹配的 Triton，Windows 实测使用 `triton-windows` 3.7.1.post27。
+
+在 [ComfyUI Manager](https://registry.comfy.org/nodes/magi2-lightning-t8) 搜索 `magi2-lightning-t8`，认准发布者 `t8star`。手动安装可在 ComfyUI 根目录使用同一 Python 环境运行以下命令。
+
+```shell
+git clone https://github.com/T8mars/Comfyui-Magi2-Lightning-T8.git custom_nodes/Comfyui-Magi2-Lightning-T8
+python -m pip install -r custom_nodes/Comfyui-Magi2-Lightning-T8/requirements.txt
+```
+
+在节点目录执行以下两行。首行只取共享组件，约 22.74 GB。第二行下载 [FITQ 分片](https://huggingface.co/IHaBiS/MAGI-2-FITQ)，2.25bpw 约 152.26 GB，改用 `--bpw 1.35` 约 99.17 GB。两档任选其一，均可断点续传。
+
+```shell
+python tools/download_int4.py --components-only --models-dir ../../models/magi2
+python tools/download_fitq.py --bpw 2.25 --models-dir ../../models/magi2
+```
+
+分片位于 `ComfyUI/models/magi2/MAGI-2-FITQ/` 下的 `2.25bpw` 或 `1.35bpw`。本节点按层读取，单体文件无法直接替代分片。已有 [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) 可使用 68 / 69 号工作流。
+
+可选的 Windows 读取加速器只附源码。在装有 MSVC 和 Windows SDK 的 x64 Native Tools 命令行中，从节点目录运行 `python tools/build_win_io.py`。已有其他 T8 MAGI-2 节点时只保留一份启用，避免同名冲突。
+
+## 选择工作流
+
+重启 ComfyUI，将画布 JSON 拖入窗口，选好权重后运行。调用接口用相邻的 `api/` 目录。
+
+- **FITQ 2.25** · [64 低显存 5 秒](example_workflows/64_T8_FITQ_低显存_480P_5秒.json) / [65 低显存 10 秒](example_workflows/65_T8_FITQ_低显存_480P_10秒.json)。默认使用 8 GiB 主机权重缓存和实验性 20 fps。
+- **FITQ 1.35** · [71 小模型 5 秒](example_workflows/FITQ-1.35/71_T8_FITQ_1.35bpw_低显存_480P_5秒_内存缓存4GiB.json) · [分片指南](docs/fitq-135.md)。实验支持，4 GiB 主机权重缓存。体积减少约 35%，显存节省随场景变化。
+- **参考与 LoRA** · [双图](example_workflows/45_T8_FITQ_双图8步.json) · [图、视频、声音](example_workflows/04_T8_图视频音混参.json) · [原生 KSampler + LoRA](example_workflows/43_T8_原生KSampler_双图与LoRA.json) · [全部工作流](example_workflows/)
+
+追求细节先用 `sage_fine`。想再快些可试 `sage_sol_fast`，它保留首尾的 Sage 计算，中间步骤采用稀疏注意力，可能改变运动细节。缓存上限只约束权重缓存。
+
+## 来源与许可
+
+T8 基于 [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) 独立修改。感谢 [IHaBiS](https://huggingface.co/IHaBiS/MAGI-2-FITQ)、[FITQ](https://github.com/Morrowmake/fitq)、[WF-MAGI2](https://github.com/Work-Fisher/WF-MAGI2) 和 [LightX2V](https://light-ai.top/LightX2V-BLOG/posts/MAGI-2-Inference-Optimization/) 的工作。
+
+[LICENSE](LICENSE) · [NOTICE](NOTICE) · [改动清单](docs/changes.md) · [第三方许可](THIRD_PARTY_LICENSES.md)
+
+Copyright © 2026 SANDAI PTE. LIMITED. All rights reserved.
+
+## T8
+
+[B站](https://space.bilibili.com/385085361) · [YouTube](https://www.youtube.com/@T8star-Aix/) · [API](https://api.seedance.nz/sign-up?aff=5f4w) · [免费画廊](https://www.openzhenzhen.com) · [在线 AI 应用](https://www.runninghub.ai/zh-cn/user-center/1907375370302308353/userPost?inviteCode=rh-v1121) · [ComfyUI 整合包](https://pan.quark.cn/s/264edb7e36bd) · [Hugging Face](https://huggingface.co/t8star)
+
+API 与在线应用链接含推广参数，安装和本地运行均无需注册。
