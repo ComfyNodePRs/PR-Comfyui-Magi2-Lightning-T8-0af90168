@@ -27,9 +27,11 @@ Save the original PNG and drop it onto the ComfyUI canvas to load the settings a
 **64 / 128 GB of RAM**　Start with [97 · 5 s](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) or [98 · 10 s](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png). Leave `fitq_auto` and `ram_cache_gb = -1` enabled. The node checks available memory at sampling time and can release cached experts under pressure. **32 GB or shared machines**　Use [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) / [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png) for a 4 GiB weight cache limit.
 
 - **5 s, Sage Fine**　On a 64 GB system, moving from 82 to 97 cut staged reads from 580.3 to 442.9 GB and total time from 634.4 to 600.8 s. Peak working set rose from 9.34 to 27.70 GiB. Decoded frames and audio matched exactly.
+- **10 s, Sage Fine**　83 → 98, staged expert reads 583.0 → 468.5 GB, total 1259.4 → 1316.4 s, peak working set 9.34 → 24.45 GiB. All 200 decoded frames and audio matched. In this run 83 was faster and used less RAM. Choose 98 to reduce disk reads.
 - **3 s requested, Sage + SOL**　[BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-bf16.mp4) 530.17 s, [FP8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-fp8.mp4) 441.13 s, [INT8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-int8.mp4) 416.15 s. Each produced 78 frames with 16.2–16.5 GiB peak board memory.
+- **1.35 vs WF on the same laptop**　The local FITQ port of WF-MAGI2 v4.1.0 took 653.36 s for the same three-second request. T8 BF16 achieved **1.23×** its end-to-end speed and T8 INT8 **1.57×**. WF produced 75 frames and T8 78. Setup, cache budgets and images differed.
 
-Both tests used 1.35bpw, 480p, eight full steps and a 24 GB RTX 5090 Laptop. One run per setting. Only the planner was tested for 128 GB. [Configuration and comparisons](docs/fitq-cache-en.md) · [Per-step data](docs/fitq-120.json)
+FITQ 1.35bpw at 480p, eight full steps, RTX 5090 Laptop 24 GB, 64 GB RAM. One run per setting. Only capacity planning was validated for 128 GB. [Settings and comparisons](docs/fitq-cache-en.md) · [Per-step data](docs/fitq-480p.json)
 
 ## v1.1.0 · FITQ 1.35 and optional acceleration
 

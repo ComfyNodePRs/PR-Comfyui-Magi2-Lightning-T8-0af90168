@@ -27,9 +27,11 @@
 **64 / 128 GB 内存**先试 [97 · 5 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) 或 [98 · 10 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png)。保持 `fitq_auto` 和 `ram_cache_gb = -1`，按采样时可用内存分配，内存紧张时尝试回收。**32 GB 或多任务**先试 [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) / [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png)，缓存上限 4 GiB。
 
 - **5 秒，Sage Fine**　64 GB 实机从 82 切到 97，专家读取量从 580.3 降到 442.9 GB，整段从 634.4 降到 600.8 秒，进程内存峰值从 9.34 增至 27.70 GiB。解码后画面和音频一致。
+- **10 秒，Sage Fine**　83 → 98，专家读取量 583.0 → 468.5 GB，整段 1259.4 → 1316.4 秒，进程内存峰值 9.34 → 24.45 GiB。200 帧和音频解码后一致。本次 83 号更快也更省内存，98 号减少读盘。
 - **3 秒请求，Sage + SOL**　[BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-bf16.mp4) 530.17 秒， [FP8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-fp8.mp4) 441.13 秒， [INT8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-int8.mp4) 416.15 秒。三次均生成 78 帧，整卡峰值约 16.2–16.5 GiB。
+- **1.35 与 WF 同机对照**　同样请求 3 秒，本地适配 FITQ 的 WF-MAGI2 v4.1.0 用了 653.36 秒。T8 BF16 整单速度为其 **1.23×**，T8 INT8 为 **1.57×**。WF 输出 75 帧，T8 输出 78 帧。两边的采样前处理、缓存预算和画面有差异。
 
-两组均为 1.35bpw、480p、完整 8 步，RTX 5090 Laptop 24 GB，单次实测。128 GB 仅核验分配逻辑。[参数、工作流和对照](docs/fitq-cache.md) · [逐步计时](docs/fitq-120.json)
+以上为 FITQ 1.35bpw、480p、完整 8 步，RTX 5090 Laptop 24 GB、64 GB 内存，各档实测一次。128 GB 仅核验容量规划。[设置和完整对照](docs/fitq-cache.md) · [逐步计时](docs/fitq-480p.json)
 
 ## v1.1.0 · FITQ 1.35 与可选加速
 

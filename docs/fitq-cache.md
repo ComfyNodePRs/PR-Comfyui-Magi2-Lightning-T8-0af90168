@@ -64,4 +64,42 @@
 
 85 号运行了 53,568 次 FP8 稠密投影和 188,080 次 FP8 专家投影，投影结果回到 BF16。FP8 与 INT8 的整段耗时分别减少 16.8% 和 21.5%。SSIM 只表示与本次 BF16 样片的逐帧亮度相似度，不能判断动作、口型或其他镜头的好坏。[算子支持与回退条件](fitq-precision.md)
 
-两组均使用 RTX 5090 Laptop 24 GB、64 GB 内存、Windows、单 NVMe，每档各跑一次。显存是整卡峰值，含桌面占用。不同分组的帧数、缓存和注意力策略不同，不能把两组提速相乘。98 号已验证工作流导入，本表未计入 10 秒自动档推理。
+两组均使用 RTX 5090 Laptop 24 GB、64 GB 内存、Windows、单 NVMe，每档各跑一次。显存是整卡峰值，含桌面占用。不同分组的帧数、缓存和注意力策略不同，不能把两组提速相乘。
+
+## FITQ 1.35 同机对照 · WF 与 T8
+
+我们用本地适配 FITQ 的 [WF-MAGI2 v4.1.0](https://github.com/Work-Fisher/WF-MAGI2/releases/tag/v4.1.0) 节点跑了同一条文戏，保留了 WF 的文本编码、路由、缓存和 BF16 分组计算。两边的提示词、种子 42、32,070 tokens、848×480、25 fps、8 个完整步骤和 Sage + SOL 安排相同。对照引擎时先看两行 BF16。FP8、INT8 行还改变了 T8 的投影精度。
+
+| 配置 | 帧数 | 8 步 s | 整单 s | 相对 WF | 显存 GiB | 内存 GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| WF · BF16 | 75 | 533.50 | 653.36 | 1.00× | 19.09 | 22.87 |
+| [76](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/76.png) · BF16 | 78 | 483.69 | 530.17 | 1.23× | 16.45 | 20.20 |
+| [85](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/85.png) · FP8 | 78 | 403.30 | 441.13 | 1.48× | 16.29 | 20.22 |
+| [91](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/91.png) · INT8 | 78 | 379.88 | 416.15 | 1.57× | 16.16 | 20.24 |
+
+整单包含采样前处理、采样、解码和保存。单看 8 步采样速度，T8 BF16 是 WF 的 **1.10×**，T8 INT8 是 **1.40×**。WF 进入采样节点前用了 96.62 秒，T8 INT8 用了 24.94 秒。缓存预算和实际帧数也不同。两份 BF16 成片前 75 帧的平均亮度 SSIM 为 0.758，画面存在差异。
+
+## 5 秒和 10 秒 · 换模型与换缓存
+
+使用同一个倒茶场景提示词，848×480、20 fps、8 步、种子 42、完整路由、Sage Fine，无 LoRA。关闭显存权重缓存，在 24 GB 卡上把 PyTorch 分配器限制为 10.5 GiB。2.25 行在对应的 71 或 72 号中切换模型。各档在开发过程中分别跑一次。
+
+| 片长 · 工作流 · 模型 | 8 步 s | 整单 s | 专家读取 GB | 显存 GiB | 内存 GiB |
+|---|---:|---:|---:|---:|---:|
+| 5 s · [71](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · 2.25 BF16 | 687.30 | 725.31 | 991.78 | 6.47 | 9.35 |
+| 5 s · [71](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · 1.35 BF16 | 665.33 | 736.96 | 580.06 | 5.86 | 9.30 |
+| 5 s · [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) · 1.35 INT8 | 592.06 | 634.38 | 580.33 | 6.02 | 9.34 |
+| 5 s · [97](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) · 1.35 INT8 | 561.56 | 600.82 | 442.88 | 6.05 | 27.70 |
+| 10 s · [72](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/72.png) · 2.25 BF16 | 1386.49 | 1438.60 | 996.11 | 10.77 | 9.35 |
+| 10 s · [72](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/72.png) · 1.35 BF16 | 1430.39 | 1487.28 | 582.64 | 10.30 | 9.30 |
+| 10 s · [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png) · 1.35 INT8 | 1207.55 | 1259.42 | 582.97 | 10.31 | 9.34 |
+| 10 s · [98](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png) · 1.35 INT8 | 1263.04 | 1316.38 | 468.53 | 10.32 | 24.45 |
+
+82 / 83 限制主机权重缓存为 4 GiB，97 / 98 根据采样时可用内存自动分配。两组缓存对照分别核对了解码后的全部 RGB 帧和音频采样，同片长内完全相同。改变投影精度会改变输出。1.35 的 BF16 和 INT8 平均亮度 SSIM 依次为 0.943 和 0.871。
+
+10 秒片中，83 号的注意力区间含投影，用了 602.35 秒。83 和 98 号从主机分批传到显卡的数据量分别为 595.08 和 595.06 GB。后台读盘能与计算重叠，专家批次交接分别用了 13.37 和 14.03 秒，其中也包括调度与传输。内存命中可以省掉磁盘读取，仍需把权重送往显卡。
+
+10 秒对照中，逐帧亮度 SSIM 最低的位置在约 9 秒。两边人物和构图相近，嘴形、右手握姿与壶把轮廓有可见区别。建议对有口型或复杂手部动作的镜头逐段复核。
+
+专家读取是分批读取器提交的字节，包含对齐开销。显存为整卡峰值，内存为节点进程工作集峰值。5 秒 1.35 BF16 的采样前处理较慢，10 秒 2.25 BF16 最后两步与后台文件校验重叠。模型变小能减轻读取压力，整单耗时也受注意力计算、启动和读写重叠影响。
+
+[逐步计时与校验结果](fitq-480p.json) · [返回首页](../README.md)

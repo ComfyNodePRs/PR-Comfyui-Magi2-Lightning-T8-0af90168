@@ -47,4 +47,42 @@ A separate test used a 16 GiB host cache and automatic GPU cache, with no alloca
 
 Workflow 85 ran 53,568 FP8 dense and 188,080 FP8 expert projections with BF16 outputs. FP8 reduced total time by 16.8% and INT8 by 21.5%. SSIM describes framewise luma similarity to this BF16 clip. It cannot rate lip sync, motion or other scenes. [Supported kernels and fallbacks](fitq-precision.md)
 
-Both tests used a 24 GB RTX 5090 Laptop, 64 GB RAM, Windows and a single NVMe drive. One run per setting. GPU figures are board peaks including desktop use. Frame counts, cache budgets and attention settings differ between tests. Their speed ratios cannot be multiplied. Workflow 98 passed graph import. The table covers five-second cache tests only. [Per-step measurements](fitq-120.json) · [Workflow gallery](workflow-images.md)
+Both tests used a 24 GB RTX 5090 Laptop, 64 GB RAM, Windows and a single NVMe drive. One run per setting. GPU figures are board peaks including desktop use. Frame counts, cache budgets and attention settings differ between tests. Their speed ratios cannot be multiplied. [Per-step measurements](fitq-120.json) · [Workflow gallery](workflow-images.md)
+
+## FITQ 1.35 on the same machine · WF and T8
+
+We ran a local FITQ port of [WF-MAGI2 v4.1.0](https://github.com/Work-Fisher/WF-MAGI2/releases/tag/v4.1.0) using its text encoder, routing, cache and grouped BF16 path. Both nodes used the same prompt, seed 42, 32,070 tokens, 848×480, 25 fps, eight full steps and Sage + SOL schedule. Compare the two BF16 rows first. The FP8 and INT8 rows also change the projection precision.
+
+| Setting | Frames | 8 steps (s) | Total (s) | vs WF | GPU GiB | RAM GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| WF · BF16 | 75 | 533.50 | 653.36 | 1.00× | 19.09 | 22.87 |
+| [76](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/76.png) · BF16 | 78 | 483.69 | 530.17 | 1.23× | 16.45 | 20.20 |
+| [85](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/85.png) · FP8 | 78 | 403.30 | 441.13 | 1.48× | 16.29 | 20.22 |
+| [91](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/91.png) · INT8 | 78 | 379.88 | 416.15 | 1.57× | 16.16 | 20.24 |
+
+Total time includes preparation, sampling, decoding and saving. Across the eight steps alone, T8 BF16 achieved **1.10×** WF speed and T8 INT8 **1.40×**. WF took 96.62 s before its sampler node started, compared with 24.94 s for T8 INT8. Cache budgets and frame counts also differed. Mean luma SSIM over the first 75 frames of the BF16 videos was 0.758. The images differ.
+
+## 5 and 10 seconds · Weights and cache settings
+
+The same tea scene, 848×480, 20 fps, eight steps, seed 42, full routing, Sage Fine, no LoRA. GPU weight caching was disabled. The PyTorch allocator was capped at 10.5 GiB on the 24 GB card. For 2.25, we switched weights in 71 or 72. We ran each setting once during development.
+
+| Clip · Workflow · Model | 8 steps (s) | Total (s) | Expert GB | GPU GiB | RAM GiB |
+|---|---:|---:|---:|---:|---:|
+| 5 s · [71](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · 2.25 BF16 | 687.30 | 725.31 | 991.78 | 6.47 | 9.35 |
+| 5 s · [71](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · 1.35 BF16 | 665.33 | 736.96 | 580.06 | 5.86 | 9.30 |
+| 5 s · [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) · 1.35 INT8 | 592.06 | 634.38 | 580.33 | 6.02 | 9.34 |
+| 5 s · [97](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) · 1.35 INT8 | 561.56 | 600.82 | 442.88 | 6.05 | 27.70 |
+| 10 s · [72](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/72.png) · 2.25 BF16 | 1386.49 | 1438.60 | 996.11 | 10.77 | 9.35 |
+| 10 s · [72](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/72.png) · 1.35 BF16 | 1430.39 | 1487.28 | 582.64 | 10.30 | 9.30 |
+| 10 s · [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png) · 1.35 INT8 | 1207.55 | 1259.42 | 582.97 | 10.31 | 9.34 |
+| 10 s · [98](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png) · 1.35 INT8 | 1263.04 | 1316.38 | 468.53 | 10.32 | 24.45 |
+
+82 / 83 limit host weight caching to 4 GiB. 97 / 98 size the cache from available memory. Every decoded RGB frame and audio sample matched across cache policies at each duration. Precision changes did alter the output. Mean luma SSIM for 1.35 BF16 vs INT8 was 0.943 and 0.871 in duration order.
+
+For the ten-second clip, attention including projections took 602.35 s in 83. Staged host-to-GPU traffic was 595.08 GB in 83 and 595.06 GB in 98. Background reads can overlap computation. Expert handoffs took 13.37 and 14.03 s respectively, including scheduling and transfers. Weights served from RAM still need to reach the GPU.
+
+In the ten-second pair, framewise luma SSIM reached its minimum around 9 s. The subject and framing stayed similar, with visible differences in the mouth, grip and teapot handle. Check shots with dialogue or intricate hand motion individually.
+
+Expert reads include alignment in the staged reader. GPU memory is peak board use. RAM is the peak process working set. Setup took longer for 5 s 1.35 BF16. The last two 10 s 2.25 BF16 steps coincided with background file verification. Smaller weights reduce read volume. Attention costs, startup and overlap between I/O and computation affect total time.
+
+[Per-step data and output checks](fitq-480p.json) · [Home](../README_EN.md)
