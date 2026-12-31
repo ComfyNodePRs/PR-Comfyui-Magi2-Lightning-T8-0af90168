@@ -249,6 +249,7 @@ class Swap:
     fitq_experts: str = "bf16"
     fitq_qk_rope: str = "auto"
     fitq_precision_window: str = "all"
+    fitq_residency: str = "off"
 
     def __post_init__(self):
         from .t8_attention import MODES
@@ -257,6 +258,10 @@ class Swap:
         from .t8_hybrid import check_precision,priority
         if any(p not in ("bf16","int8","fp8") for p in (self.fitq_dense,self.fitq_experts)):
             raise ValueError("FITQ projections require bf16, int8 or fp8")
+        if self.fitq_residency not in ("off","heads","frequency","auto"):
+            raise ValueError("Unknown FITQ expert cache policy")
+        if self.fitq_residency!="off" and self.ram_policy!="fitq_stream":
+            raise ValueError("Resident FITQ experts require the FITQ core streaming path")
         if self.fitq_precision_window not in ("all","middle"):
             raise ValueError("FITQ precision window must be all or middle")
         if self.fitq_qk_rope not in ("auto","torch"):
@@ -576,6 +581,13 @@ class HostCache:
                     self.ram_codec = False
                 finally:
                     raw = None
+        # The first streaming pass also calls get() for each core matrix.
+        # Once the expert budget is split off, a second attempt to admit a
+        # spilled projection would evict the later layers' reserved rows.
+        # Honor existing entries and planned GPU admissions above, and keep
+        # the exact s_row tensors covered by the separate scales allowance.
+        if getattr(self, "fitq_core_sealed", False) and not key.endswith(".s_row"):
+            return value
         if value.nbytes > self.remaining:
             return value
         if _host_headroom() < value.nbytes:

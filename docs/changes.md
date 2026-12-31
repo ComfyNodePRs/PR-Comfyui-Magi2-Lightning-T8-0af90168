@@ -1,5 +1,11 @@
 # 来源与改动
 
+## MAGI-2 Lightning · T8 v1.2.0
+
+新增按可用内存调节的分片 FITQ 专家缓存，可在采样步间释放专家，原工作流默认设置不变。加入 92–98 工作流及可导入 PNG、[配置与实测](fitq-cache.md)和三条 1.35 投影精度原片。
+
+Adds adaptive caching of sharded FITQ experts, pressure relief between steps, workflows 92–98 and importable PNGs. Existing graph defaults are unchanged. See the [measurements and clips](fitq-cache-en.md).
+
 ## MAGI-2 Lightning · T8 v1.1.0
 
 新增可选 FITQ 计算精度节点，支持 INT8 / FP8 投影、专家选行与激活量化融合、首尾原生投影和 QK 融合开关。保留现有工作流默认值。加入 82–91 号画布、接口图、可导入 PNG 与 [1.35 实测](fitq-precision.md)。

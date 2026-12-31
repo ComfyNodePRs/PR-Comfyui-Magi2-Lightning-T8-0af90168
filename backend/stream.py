@@ -954,6 +954,9 @@ class StreamingTransformer:
         from . import t8_fitq
         from .t8_layer_cache import identity
         core = self.files[0]
+        if getattr(self.options,"fitq_residency","off")=="auto":
+            from .t8_fitq_auto import trim
+            trim(self.cache,self._staging)
         banks = getattr(self,"expert_banks",())
         opening = bool(banks and getattr(self,"int4_opening",False))
         retained = getattr(self.options,"int4_layers",()) if banks else ()

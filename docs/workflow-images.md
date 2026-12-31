@@ -13,6 +13,20 @@ Save an **original PNG** and drop it onto the ComfyUI canvas. Each file contains
 - **73 / 74 / 78 / 86** 先选择匹配的 LoRA，再调整强度。强度为 0 会跳过对应分支。
   **73 / 74 / 78 / 86** let you choose compatible LoRAs. A strength of 0 skips that branch.
 
+## 自动专家缓存 · Adaptive expert caching
+
+[配置和实测](fitq-cache.md) · [Setup and benchmarks](fitq-cache-en.md)
+
+| ID | 工作流 / Workflow | 视频 / Video | RAM | Attention | 原图 / Original | JSON |
+|---|---|---|---|---|---|---|
+| 97 | 1.35 INT8 · 自动 / Auto | 848×480 · 5 s · 20 fps | Auto | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) | [JSON](../example_workflows/FITQ-cache/97_T8_FITQ_1.35_自动专家缓存_INT8_480P_5秒.json) |
+| 98 | 1.35 INT8 · 自动 / Auto | 848×480 · 10 s · 20 fps | Auto | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png) | [JSON](../example_workflows/FITQ-cache/98_T8_FITQ_1.35_自动专家缓存_INT8_480P_10秒.json) |
+| 92 | 1.35 INT8 · 连续专家 / Contiguous | 848×480 · 5 s · 20 fps | 24 GiB | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/92.png) | [JSON](../example_workflows/FITQ-cache/92_T8_FITQ_1.35_连续专家_24GiB_INT8_480P_5秒.json) |
+| 93 | 1.35 INT8 · 连续专家 / Contiguous | 848×480 · 10 s · 20 fps | 24 GiB | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/93.png) | [JSON](../example_workflows/FITQ-cache/93_T8_FITQ_1.35_连续专家_24GiB_INT8_480P_10秒.json) |
+| 94 | 1.35 INT8 · 连续专家 / Contiguous | 848×480 · 5 s · 20 fps | 16 GiB | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/94.png) | [JSON](../example_workflows/FITQ-cache/94_T8_FITQ_1.35_连续专家_16GiB_INT8_480P_5秒.json) |
+| 95 | 1.35 INT8 · 高频专家 / Frequent | 848×480 · 5 s · 20 fps | 24 GiB | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/95.png) | [JSON](../example_workflows/FITQ-cache/95_T8_FITQ_1.35_高频专家_24GiB_INT8_480P_5秒.json) |
+| 96 | 1.35 INT8 · 主干优先 / Core first | 848×480 · 5 s · 20 fps | 24 GiB | Sage | [PNG](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/96.png) | [JSON](../example_workflows/FITQ-cache/96_T8_FITQ_1.35_主干优先_24GiB_INT8_480P_5秒.json) |
+
 ## FITQ 1.35 bpw
 
 | ID | 工作流 / Workflow | 视频 / Video | RAM | Attention | 原图 / Original | JSON |
@@ -62,6 +76,6 @@ Save an **original PNG** and drop it onto the ComfyUI canvas. Each file contains
 
 [![78 · 双图、LoRA 与 KSampler / References, LoRA and KSampler](media/workflows/78.png)](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
 
-28 张原图已在 ComfyUI 前端 1.62.3 中重新导入，并核对执行图。此项验证检查接线和参数，推理覆盖范围见[实测记录](validation.md)。
+35 张原图已在 ComfyUI 前端 1.62.3 中重新导入，并核对执行图。此项验证检查接线和参数，推理覆盖范围见[实测记录](validation.md)。
 
-All 28 PNGs were reimported in ComfyUI frontend 1.62.3. Each generated API graph matched its source. This checks wiring and settings. See [inference coverage](validation.md).
+All 35 PNGs were reimported in ComfyUI frontend 1.62.3. Each generated API graph matched its source. This checks wiring and settings. See [inference coverage](validation.md).

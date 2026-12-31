@@ -445,6 +445,10 @@ def sample(root, swap, text, width, height, seconds, fps, steps, seed, device,
                 mirror_state = getattr(getattr(staging,"_t8_fitq_mirror",None),"state",None)
                 if mirror_state is not None and hasattr(mirror_state,"stats"):
                     metrics["fitq_mirror"] = mirror_state.stats()
+                if getattr(swap,"fitq_residency","off")!="off":
+                    from .t8_fitq_residency import report
+                    metrics.update(fitq_residency_requested=swap.fitq_residency,
+                                   **report(model.cache))
                 if swap.ram_policy=="fitq_stream":
                     metrics.update(core_read_bytes=getattr(model.cache,"core_read_bytes",0),
                                    core_reads=getattr(model.cache,"core_reads",0),

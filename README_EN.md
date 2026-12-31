@@ -18,9 +18,18 @@ Tea in a bamboo courtyard · Text only · 848×480 · 8 full steps · No acceler
 
 ![Complete ComfyUI canvas with model loading, joint sampling, decoding and output preview](docs/media/tea-canvas.png)
 
-[Browse all 28 importable PNGs](docs/workflow-images.md) · [Low VRAM 1.35](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [Two LoRAs](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [Native KSampler with two images](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
+[Browse all 35 importable PNGs](docs/workflow-images.md) · [Low VRAM 1.35](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [Two LoRAs](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [Native KSampler with two images](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
 
 Save the original PNG and drop it onto the ComfyUI canvas to load the settings and connections. Place the weights separately using the [model layout](docs/model-layout.md).
+
+## v1.2.0 · Adaptive expert caching
+
+**64 / 128 GB of RAM**　Start with [97 · 5 s](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) or [98 · 10 s](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png). Leave `fitq_auto` and `ram_cache_gb = -1` enabled. The node checks available memory at sampling time and can release cached experts under pressure. **32 GB or shared machines**　Use [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) / [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png) for a 4 GiB weight cache limit.
+
+- **5 s, Sage Fine**　On a 64 GB system, moving from 82 to 97 cut staged reads from 580.3 to 442.9 GB and total time from 634.4 to 600.8 s. Peak working set rose from 9.34 to 27.70 GiB. Decoded frames and audio matched exactly.
+- **3 s requested, Sage + SOL**　[BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-bf16.mp4) 530.17 s, [FP8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-fp8.mp4) 441.13 s, [INT8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-int8.mp4) 416.15 s. Each produced 78 frames with 16.2–16.5 GiB peak board memory.
+
+Both tests used 1.35bpw, 480p, eight full steps and a 24 GB RTX 5090 Laptop. One run per setting. Only the planner was tested for 128 GB. [Configuration and comparisons](docs/fitq-cache-en.md) · [Per-step data](docs/fitq-120.json)
 
 ## v1.1.0 · FITQ 1.35 and optional acceleration
 

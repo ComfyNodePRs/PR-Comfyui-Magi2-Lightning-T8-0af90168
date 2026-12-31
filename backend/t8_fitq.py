@@ -187,8 +187,9 @@ class Reader(BankReader):
             excluded = next((fd._stripe.rows for fd in self._fds.values()
                              if hasattr(getattr(fd,"_stripe",None),"rows")), ())
             self._rows = attach_rows(self.gate,self.down,schedule,self._staging,exclude=excluded)
+        end = getattr(self._rows,"resident_end",0)
         self._routes = {(a,b): runs(counts) for _,a,b,counts,_,_ in schedule
-                        if b-a == len(counts) and 0 in counts}
+                        if b > end and b-a == len(counts) and 0 in counts}
 
     def batches(self, spans):
         # Use a broadcast view so both the disk coalescer and the kernel
@@ -266,10 +267,16 @@ def attach_rows(gate, down, schedule, staging, *, exclude=()):
     if owner.frozen:
         return
     available = min(owner.remaining,_host_headroom())
-    limit = min(4096,owner.fitq_row_bytes//sum(strides),available//sum(strides))
+    allowance = getattr(owner,"fitq_row_plan",{}).get(key,owner.fitq_row_bytes)
+    limit = min(4096,allowance//sum(strides),available//sum(strides))
     if limit < 1:
         return
-    selected = choose(schedule,limit,exclude)
+    front = getattr(owner,"fitq_resident_policy","off")=="heads"
+    if front:
+        from .t8_fitq_residency import front_rows,complete_prefix
+        selected = front_rows(schedule,limit,exclude)
+    else:
+        selected = choose(schedule,limit,exclude)
     if not selected:
         return
     try:
@@ -287,6 +294,8 @@ def attach_rows(gate, down, schedule, staging, *, exclude=()):
     except (RuntimeError, MemoryError, ValueError) as exc:
         logging.getLogger(__name__).warning("Skipping FITQ row allocation: %s",exc)
         return
+    if front:
+        rows.resident_end = complete_prefix(selected)
     owner.row_layers[key] = rows
     owner.remaining -= rows.size
     owner.ram_used += rows.size
@@ -332,6 +341,14 @@ def cache_core(handle, path, cache, interrupt, options):
     """Prefer common dense projections. Remaining slots hold individual MoE heads."""
     if cache is None or cache.frozen:
         return
+    from .t8_fitq_residency import core_budget
+    with core_budget(cache,options,path):
+        reserve = _load_core_budgeted(handle,path,cache,interrupt,options)
+    if reserve is not None:
+        plan_rows(cache,reserve,options)
+
+
+def _load_core_budgeted(handle,path,cache,interrupt,options):
     planned = cache.direct_cache and options.prefetch and cache.device.type == "cuda"
     from . import t8_bf_store as bc
     lean = planned and options.ram_policy=="fitq_stream"
@@ -356,8 +373,7 @@ def cache_core(handle, path, cache, interrupt, options):
             interrupt()
             if not compact or key not in cache.tensors:
                 cache.get(handle,key,source=path)
-    if planned:
-        plan_rows(cache,reserve,options)
+    return reserve if planned else None
 
 
 def plan_rows(cache, reserve, options):
@@ -371,5 +387,10 @@ def plan_rows(cache, reserve, options):
         per_layer = (cache.remaining-reserve)//(36+geometries*int(cache.rotate_rows))
         if per_layer >= 1024**2:
             cache.fitq_row_bytes = per_layer
+            if getattr(cache, "fitq_resident_policy", "off") in ("heads", "frequency"):
+                cache.fitq_core_sealed = True
+                if getattr(cache,"fitq_bank_sizes",None):
+                    from .t8_fitq_capacity import apportion
+                    cache.fitq_row_plan = apportion(cache.remaining-reserve,cache.fitq_bank_sizes)
             if cache.rotate_rows:
                 cache.row_pool = {}

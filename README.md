@@ -18,9 +18,18 @@
 
 ![ComfyUI 完整画布，包含权重加载、音视频联合采样、解码和输出预览](docs/media/tea-canvas.png)
 
-[下载 28 张可导入的工作流 PNG](docs/workflow-images.md) · [1.35 低显存](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [双 LoRA](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [原生 KSampler 双图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
+[下载 35 张可导入的工作流 PNG](docs/workflow-images.md) · [1.35 低显存](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [双 LoRA](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [原生 KSampler 双图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
 
 保存 PNG 原图后拖入 ComfyUI。图内含参数和连线，模型按[目录图](docs/model-layout.md)单独放置。
+
+## v1.2.0 · 自动专家缓存
+
+**64 / 128 GB 内存**先试 [97 · 5 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/97.png) 或 [98 · 10 秒](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/98.png)。保持 `fitq_auto` 和 `ram_cache_gb = -1`，按采样时可用内存分配，内存紧张时尝试回收。**32 GB 或多任务**先试 [82](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/82.png) / [83](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/83.png)，缓存上限 4 GiB。
+
+- **5 秒，Sage Fine**　64 GB 实机从 82 切到 97，专家读取量从 580.3 降到 442.9 GB，整段从 634.4 降到 600.8 秒，进程内存峰值从 9.34 增至 27.70 GiB。解码后画面和音频一致。
+- **3 秒请求，Sage + SOL**　[BF16](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-bf16.mp4) 530.17 秒， [FP8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-fp8.mp4) 441.13 秒， [INT8](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/tea-135-sol-int8.mp4) 416.15 秒。三次均生成 78 帧，整卡峰值约 16.2–16.5 GiB。
+
+两组均为 1.35bpw、480p、完整 8 步，RTX 5090 Laptop 24 GB，单次实测。128 GB 仅核验分配逻辑。[参数、工作流和对照](docs/fitq-cache.md) · [逐步计时](docs/fitq-120.json)
 
 ## v1.1.0 · FITQ 1.35 与可选加速
 

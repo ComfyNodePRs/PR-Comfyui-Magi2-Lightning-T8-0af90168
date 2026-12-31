@@ -2,6 +2,8 @@
 
 # MAGI-2 Lightning · T8 | 同机实测 / Benchmarks
 
+[v1.2.0 · 自动缓存与 FP8 / INT8](fitq-cache.md) · [Adaptive cache and projections](fitq-cache-en.md) · [JSON](fitq-120.json)
+
 [v1.1.0 · FITQ 1.35 与计算精度 / Benchmarks and clips](fitq-precision.md) · [JSON](fitq-110.json)
 
 ## FITQ 2.25bpw · T8 与 WF / T8 vs WF

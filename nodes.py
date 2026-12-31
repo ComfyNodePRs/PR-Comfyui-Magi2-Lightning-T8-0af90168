@@ -307,7 +307,7 @@ class MAGI2BlockSwap:
                 "tooltip": "Use grouped expert multiplication when supported. Disable to force the PyTorch fallback."}),
         }, "optional": {
             "ram_cache_gb": ("INT", {"default": -1, "min": -1, "max": 512, "step": 1,
-                "tooltip": "−1 selects a RAM budget automatically. Zero uses only the OS file cache. Positive values set an upper bound in GiB."}),
+                "tooltip": "-1 根据可用内存自动选择，0 关闭主机权重缓存，正数限制总缓存 GiB。搭配专家策略 fitq_auto 可自动常驻专家并在内存紧张时回收。 -1 auto, 0 off, positive values cap host cache in GiB."}),
             "vram_cache_gb": ("INT", {"default": -1, "min": -1, "max": 256, "step": 1,
                 "tooltip": "−1 selects a VRAM budget automatically and skips caching on small GPUs. Zero disables caching. Positive values are limits in GiB."}),
             "int4_kernel": (["auto", "unpack", "fused", "approx", "w4a8", "dual8", "aligned"], {"default": "auto",
@@ -374,9 +374,9 @@ class MAGI2ExpertPolicy:
             "io_window": (["auto", "standard", "exact", "wide128", "wide256"], {
                 "default": "auto",
                 "tooltip": "仅 Windows NVMe 预取。standard 使用原批次。exact 合并读取并保持原计算顺序。wide128 和 wide256 增加内存和显存用量。auto 为完整路由选择 standard，为精简路由选择 exact。"}),
-            "ram_policy": (["standard", "hot_rows", "compressed", "rotating_rows", "fitq_stream"], {
+            "ram_policy": (["standard", "hot_rows", "compressed", "rotating_rows", "fitq_stream", "fitq_auto", "fitq_resident", "fitq_frequent"], {
                 "default": "standard",
-                "tooltip": "仅 Windows NVMe 预取。standard 缓存完整权重，hot_rows 优先保留首轮常用专家。rotating_rows 合并首轮读取，逐轮更新缓存，可配合 per_clip。compressed 无损压缩内存中的专家，首轮有额外开销。fitq_stream 为单独的 FITQ 模型预读共享层，并尝试无损压缩 BF16 矩阵。"}),
+                "tooltip": "仅 Windows NVMe 预取。standard 缓存完整权重，hot_rows 优先保留首轮常用专家。rotating_rows 合并首轮读取，逐轮更新缓存，可配合 per_clip。compressed 无损压缩内存中的专家，首轮有额外开销。fitq_stream 为单独的 FITQ 模型预读共享层，并尝试无损压缩 BF16 矩阵。fitq_auto 根据实时可用内存自动设置连续专家缓存，内存紧张时释放部分缓存。显存与预取中的 ram_cache_gb 设为 -1 可自动选上限，0 关闭主机缓存，正数为上限。fitq_resident 手动优先保留连续专家，fitq_frequent 按首步频率选择。"}),
         }, "optional": {
             "projection_policy": (["packed", "per_clip"], {
                 "default": "packed",
@@ -388,7 +388,9 @@ class MAGI2ExpertPolicy:
         if (io_window not in ("auto","standard") or ram_policy != "standard") and (
                 swap.io_profile != "windows_nvme" or not swap.prefetch):
             raise ValueError("请在显存与预取节点启用 prefetch 并选择 windows_nvme，或保留默认读取和内存选项。")
-        return (replace(swap, expert_policy=expert_policy, io_window=io_window, ram_policy=ram_policy,
+        resident = {"fitq_auto":"auto", "fitq_resident":"heads", "fitq_frequent":"frequency"}.get(ram_policy,"off")
+        return (replace(swap, expert_policy=expert_policy, io_window=io_window, fitq_residency=resident,
+                        ram_policy="fitq_stream" if resident!="off" else ram_policy,
                         projection_policy=projection_policy),)
 
 

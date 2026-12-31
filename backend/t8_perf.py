@@ -29,6 +29,21 @@ def _execution(stats):
             messages.append(f"已加载 FITQ {stats.get('fitq_bpw', '2.25')} bpw，专家权重按需解码。量化模型可能改变画面和声音。")
         messages.append(f"FITQ 融合投影 {stats.get('fitq_fused_calls',0)} 次，"
                         f"独立解码 {stats.get('fitq_decode_calls',0)} 次，回退 {stats.get('fitq_fallbacks',0)} 次。")
+        if stats.get("fitq_residency_requested"):
+            auto=stats["fitq_residency_requested"]=="auto"
+            if auto and "fitq_auto_limit_bytes" in stats:
+                messages.append(f"自动内存，可用 {stats['fitq_auto_available_bytes']/2**30:.2f} GiB，"
+                                f"权重缓存上限 {stats['fitq_auto_limit_bytes']/2**30:.2f} GiB。")
+                if stats.get("fitq_auto_released_bytes",0):
+                    messages.append(f"内存紧张，分步释放了 {stats['fitq_auto_released_bytes']/2**30:.2f} GiB 专家缓存。")
+            if stats.get("fitq_row_ready_bytes",0)>0:
+                messages.append(f"FITQ 专家常驻 {stats['fitq_row_ready_bytes']/2**30:.2f} GiB，"
+                                f"已装入 {stats['fitq_row_ready']} 份专家权重，覆盖 {stats['fitq_row_layers']} 层。"
+                                "这部分已包含在主机缓存内。")
+            elif auto and "fitq_auto_limit_bytes" in stats:
+                messages.append("当前未保留专家缓存，将继续按需读取。")
+            else:
+                messages.append("本轮未建立专家缓存。检查可用内存、预取和 Windows NVMe 设置。")
         for kind,label in (("dense","稠密层"),("experts","专家层")):
             requested=stats.get("fitq_"+kind+"_requested","bf16")
             if requested in ("int8","fp8"):
