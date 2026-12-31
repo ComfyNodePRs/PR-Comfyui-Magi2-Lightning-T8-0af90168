@@ -18,6 +18,10 @@ Tea in a bamboo courtyard · Text only · 848×480 · 8 full steps · No acceler
 
 ![Complete ComfyUI canvas with model loading, joint sampling, decoding and output preview](docs/media/tea-canvas.png)
 
+[Browse all 18 importable PNGs](docs/workflow-images.md) · [Low VRAM 1.35](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [Two LoRAs](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [Native KSampler with two images](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
+
+Save the original PNG and drop it onto the ComfyUI canvas to load the settings and connections. Place the weights separately using the [model layout](docs/model-layout.md).
+
 ## Performance on the same laptop
 
 **Up to 5.62× vs the original wrapper** in a short INT4 test. Two runs of [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/d175746d8b1dec6df2771ec699d4556c76f9d61e) gave **3.56×** and **5.62×** speedups for T8. The larger ratio reflects a disk slowdown in the baseline. T8 used dual SSDs. These ratios do not predict 480p performance.

@@ -18,6 +18,10 @@
 
 ![ComfyUI 完整画布，包含权重加载、音视频联合采样、解码和输出预览](docs/media/tea-canvas.png)
 
+[下载 18 张可导入的工作流 PNG](docs/workflow-images.md) · [1.35 低显存](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/71.png) · [双 LoRA](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/73.png) · [原生 KSampler 双图](https://raw.githubusercontent.com/T8mars/Comfyui-Magi2-Lightning-T8/main/docs/media/workflows/78.png)
+
+保存 PNG 原图后拖入 ComfyUI。图内含参数和连线，模型按[目录图](docs/model-layout.md)单独放置。
+
 ## 同机实测
 
 **相对原版最高测得 5.62×。** 对照 [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/d175746d8b1dec6df2771ec699d4556c76f9d61e) 的 INT4 小样，两次基线分别对应 **3.56×** 和 **5.62×**。后者遇到磁盘慢读，T8 使用双 SSD 优化。该倍数受存储影响，不能外推到 480P。
